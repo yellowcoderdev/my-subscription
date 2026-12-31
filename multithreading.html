@@ -3,149 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Multithreading interview question with answer: How does a movie theater seat booking system prevent multiple users from reserving the same seats?">
 <title>How does a movie theater seat booking system prevent multiple users from reserving the same seats? | YellowCoder</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Quattrocento&family=Lora&display=swap">
 <style>
-:root{--navy:#101b3b;--yellow:#ffd21f;--text:#2b3550}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:#fff;font-size:18px;line-height:1.65}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}
-a:focus-visible{outline:3px solid #ffbf00;outline-offset:4px;border-radius:6px}
-.wide{width:min(1180px,calc(100% - 40px));margin:auto}
-.read{width:min(760px,calc(100% - 40px));margin:auto}
-header .wide{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:27px;line-height:1.55;letter-spacing:-1.2px;color:var(--navy);text-decoration:none}
-.brand small{display:block;font-size:10px;letter-spacing:.1px;color:#5c6475;font-weight:700;margin-top:-5px}
-.mark{flex:none;width:38px;height:38px;border:5px solid #ffbf00;border-radius:11px;display:grid;place-items:center;transform:rotate(-4deg)}
-.mark:before{content:"";width:12px;height:12px;background:var(--navy);border-radius:3px;box-shadow:9px 8px 0 #ffbf00}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--yellow);color:#111827;font-size:16px;line-height:1.3;font-weight:850;text-decoration:none}
-.btn:hover{box-shadow:0 8px 20px #15234a26}
-.top{background:#e4ecfd;padding:28px 0 52px}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:var(--navy);text-underline-offset:4px}
-.top .read>.kind{margin:14px 0 8px;font-size:16px;font-weight:700;color:#3d4a6b}
-h1{margin:0;font-size:clamp(29px,4.6vw,44px);line-height:1.16;letter-spacing:-.025em;font-weight:850;color:var(--navy);text-wrap:balance}
-.top .read>.also{margin:16px 0 0;font-size:20px;line-height:1.5;color:var(--navy)}
-h2{margin:52px 0 14px;font-size:27px;line-height:1.25;letter-spacing:-.015em;color:var(--navy)}
-main .read>p{margin:0 0 18px}
-ul{margin:0 0 18px;padding-left:24px}li{margin:4px 0}li::marker{color:#1b64be}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
-pre{margin:0 0 18px;padding:16px 18px;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-p code{padding:2px 6px;border-radius:6px;background:#eef2fb;color:var(--navy);overflow-wrap:anywhere}
-.pic{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
-.sum{margin-top:52px;padding:30px 32px 14px;border-radius:22px;background:#fff3c4;color:var(--navy)}
-.sum h2{margin-top:0}.sum p{margin:0 0 18px}
-.more{margin-top:64px;padding:48px 0;text-align:center;border-top:1px solid #e7eaf0}
-.more h2{margin:0 0 8px;font-size:clamp(27px,4vw,38px)}
-.more p{margin:0 0 24px}
-footer{background:#161616;color:#d2d2cd;padding:28px 0;font-size:14px}
-footer .wide{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-@media(max-width:650px){body{font-size:17px}.wide,.read{width:calc(100% - 32px)}.brand{font-size:22px}.mark{width:32px;height:32px;border-width:4px}header .wide{min-height:68px}header .btn{padding:10px 14px;font-size:14px;min-height:44px}.top{padding:14px 0 36px}h2{margin-top:42px;font-size:24px}.sum{padding:24px 20px 8px}pre{font-size:15px}}
-h3{margin:32px 0 10px;font-size:20px;line-height:1.3;color:var(--navy)}
-ol{margin:0 0 18px;padding-left:26px}ol li::marker{font-weight:700}
-.code{white-space:pre;overflow-x:auto;overflow-wrap:normal;font-size:15px}.code i{font-style:normal;color:#b9c6e6}.code:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
-main .read>.key{padding:14px 18px;border-radius:14px;background:#e4ecfd;color:var(--navy);font-weight:600}
-.pic{margin-bottom:22px}.sum ul{margin-bottom:18px}
-@media(max-width:650px){.code{font-size:14px}h3{font-size:19px}}
+.bar{width:min(1240px,calc(100% - 24px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:23px;font-weight:900;letter-spacing:-.8px;color:#101b3b;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:14px;background:#ffd21f;color:#111827;font-size:15px;font-weight:800;text-decoration:none}
+main{width:min(1240px,calc(100% - 24px));margin:0 auto 56px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#101b3b}
+h1{max-width:900px;margin:10px 0 30px;font-size:clamp(21px,4.4vw,27px);line-height:1.4;font-weight:800}
+h1 span{background:#ffe08a;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:n}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr);gap:22px}}
+.s{container-type:inline-size;position:relative;counter-increment:n;border:1px solid #dcdcdc;background:radial-gradient(circle at 50% 38%,#fff 0 48%,#f1f1f1 78%,#dedede 100%)}
+.in{display:flex;flex-direction:column;min-height:125cqw;padding-bottom:2cqw;font-family:Quattrocento,Georgia,serif;font-size:5.1cqw;line-height:1.17}
+.s h2{margin:0;padding:2.5cqw 2cqw 1.7cqw;background:radial-gradient(ellipse at 50% 60%,#0a8be0,#0350ad 85%);color:#fff;text-align:center;font:700 5.3cqw/1.1 "League Spartan",Inter,sans-serif}
+.tag{display:flex;justify-content:space-between;gap:2cqw;margin:0;padding:1cqw 1.5cqw 0;font:3cqw/1.4 Lora,Georgia,serif}.tag.c{justify-content:center}
+.s ul{margin:var(--t,12cqw) 0 0;padding:0 2.5cqw 0 9.2cqw}
+.s li{margin:0 0 5.9cqw}.s li::marker{font-size:.95em}
+.s ul ul{margin:0;padding:0 0 0 9.5cqw;list-style:circle}.s ul ul li{margin:0}
+.s em{font-style:normal;color:#d7322f;overflow-wrap:anywhere}
+.s svg{display:block;width:100%;margin-top:20cqw}
+.s:after{content:counter(n) " / 12";position:absolute;right:10px;bottom:7px;font-size:13px;color:#555}
+.sm .in{font-size:4.62cqw}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;background:#fff3c4;text-align:center}
+.end p{margin:0 0 20px;font-size:22px;line-height:1.35;font-weight:700;color:#101b3b}
+.b{display:flex;flex-direction:column;flex:1;padding:5cqw 0 3cqw}.b:before{content:"";flex:1}.b:after{content:"";flex:2}
+.b>p{margin:0 0 4cqw;padding:0 3.5cqw}.s .b ul,.s .b ol{margin:0;padding:0 2.5cqw 0 9.2cqw}.s .b li{margin:0 0 4cqw}
+.b h3{margin:1cqw 0 2.5cqw;padding:0 3.5cqw;color:#d7322f;font:inherit;font-weight:400}
+.b .key{text-align:center;font-size:4.3cqw}.key span{background:#ffc266;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.b pre{margin:0 2cqw 4cqw;padding:2cqw 2.2cqw;border:1px solid #999;border-radius:2.4cqw;background:#fff;color:#1c2333;font:max(2.85cqw,11.5px)/1.42 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.b pre span{display:block;min-height:1.42em;padding-left:calc((var(--i) + 2)*1ch);text-indent:calc((var(--i) + 2)*-1ch)}.b pre i{font-style:normal;color:#5f6673}
+.s .b svg{width:94%;margin:0 auto 4cqw}
+.sm .b{padding-top:3.5cqw}.sm .in li{margin-bottom:3cqw}.sm .b pre{font-size:max(2.7cqw,11px)}
+.w3{grid-column:span 3}.w2{grid-column:span 2}
+@media(max-width:980px){.end{grid-column:auto}.t2{grid-column:span 2}}
+@media(max-width:640px){.end{grid-column:auto}}
 </style>
 </head>
 <body>
-<header><div class="wide"><a class="brand" href="./" aria-label="YellowCoder home"><span class="mark"></span><span>YellowCoder<small>Learn. Practice. Get Hired.</small></span></a><a class="btn" href="./#pricing">View plans</a></div></header>
+<div class="bar"><a class="brand" href="./">YellowCoder</a><a class="btn" href="./#pricing">View plans</a></div>
 <main>
-<div class="top"><div class="read">
 <a class="back" href="./#topics">← All sample questions</a>
-<p class="kind">Multithreading · Question 704</p>
-<h1>How does a movie theater seat booking system prevent multiple users from reserving the same seats?</h1>
-<p class="also">How do you prevent two people from booking the same seat in a ticket booking system?</p>
-</div></div>
-<div class="read">
-<h2>Answer</h2>
-<p>Let's say two users access the same seat record in the database simultaneously:</p>
-<ul><li>User A selects Seat 12A and proceeds to book.</li><li>User B also selects Seat 12A at the same moment.</li><li>The system locks Seat 12A for User A when they start the payment process.</li><li>When User B tries to confirm the booking, the system detects that Seat 12A is locked and marks it as unavailable.</li><li>User B must select another seat.</li></ul>
+<h1><span>Q704. How does a movie theater seat booking system prevent multiple users from reserving the same seats?</span></h1>
 
-<h2>Solution</h2>
-<p>If you and another person attempt to book the same flight ticket seat simultaneously, the behavior will depend on the implementation of the airline's booking system.</p>
+<div class="grid">
+<section class="s"><div class="in"><h2>Question</h2><p class="tag c"><u>https://yellowcoder.in/</u></p><div class="b"><ul><li>How does a movie theater seat booking system prevent multiple users from reserving the same seats?</li><li>How do you prevent two people from booking the same seat in a ticket booking system?</li></ul></div></div></section>
+<section class="s sm"><div class="in"><h2>Answer</h2><p class="tag"><span>Get Access, whatsapp – 9686945757</span><u>https://yellowcoder.in/</u></p><div class="b"><p>Let's say two users access the same seat record in the database simultaneously:</p>
+<ul><li>User A selects Seat 12A and proceeds to book.</li><li>User B also selects Seat 12A at the same moment.</li><li>The system locks Seat 12A for User A when they start the payment process.</li><li>When User B tries to confirm the booking, the system detects that Seat 12A is locked and marks it as unavailable.</li><li>User B must select another seat.</li></ul>
+</div></div></section>
+<section class="s"><div class="in"><h2>Solution</h2><div class="b"><p>If you and another person attempt to book the same flight ticket seat simultaneously, the behavior will depend on the implementation of the airline's booking system.</p>
 <p>To handle concurrent access to the same seat in a Java-based microservices system, you can use a combination of techniques like:</p>
 <ol><li>Database locking</li><li>Optimistic locking</li><li>Distributed locks</li></ol>
-
-<h2>1. Database locking (pessimistic locking)</h2>
-<ul><li>Pessimistic locking is a concurrency control mechanism where a database record is locked for the duration of a transaction</li><li>This ensures that no other transactions can modify or read it until the lock is released</li><li>The lock is released when the transaction completes (either committed or rolled back)</li><li>This guarantees data integrity but may impact performance</li></ul>
-<p class="key">Pessimistic locking ensures data consistency by preventing other transactions from reading or modifying a record until the current transaction completes.</p>
-
-<h2>2. Optimistic locking</h2>
-<ul><li>Optimistic locking is a strategy where you read a record and take note of a version number</li><li>Check that the version hasn't changed before you write the record back</li><li>If the record is dirty (i.e. different version to yours) you abort the transaction and the user can re-start it</li></ul>
-<p class="key">Optimistic locking ensures that no two users overwrite the same data simultaneously by using a version number.</p>
-
-<h2>3. Distributed locks with Redis</h2>
-<ul><li>For a distributed system, where multiple instances of a service handle bookings, you can use Redis for locking</li><li>A Redis-based lock (RLock) is used to ensure only one instance of the service can process the booking for the same seat</li><li>If another request tries to book the same seat while the lock is held, it will fail to acquire the lock</li><li>The lock is released after the task is completed, ensuring other clients can acquire the lock</li></ul>
-<p class="key">Distributed locks with Redis ensure that only one client can access a shared resource at a time across multiple instances by acquiring a lock stored in Redis.</p>
-<svg class="pic" viewBox="0 0 360 306" role="img" aria-label="Three services ask Redis for the seat lock. One service gets the lock and updates the database. The others are denied." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
+</div></div></section>
+<section class="s sm"><div class="in"><h2>1. Database locking (pessimistic locking)</h2><div class="b"><ul><li>Pessimistic locking is a concurrency control mechanism where a database record is locked for the duration of a transaction</li><li>This ensures that no other transactions can modify or read it until the lock is released</li><li>The lock is released when the transaction completes (either committed or rolled back)</li><li>This guarantees data integrity but may impact performance</li></ul>
+<p class="key"><span>Pessimistic locking ensures data consistency by preventing other transactions from reading or modifying a record until the current transaction completes.</span></p>
+</div></div></section>
+<section class="s"><div class="in"><h2>2. Optimistic locking</h2><div class="b"><ul><li>Optimistic locking is a strategy where you read a record and take note of a version number</li><li>Check that the version hasn't changed before you write the record back</li><li>If the record is dirty (i.e. different version to yours) you abort the transaction and the user can re-start it</li></ul>
+<p class="key"><span>Optimistic locking ensures that no two users overwrite the same data simultaneously by using a version number.</span></p>
+</div></div></section>
+<section class="s sm"><div class="in"><h2>3. Distributed locks with Redis</h2><div class="b"><ul><li>For a distributed system, where multiple instances of a service handle bookings, you can use Redis for locking</li><li>A Redis-based lock (RLock) is used to ensure only one instance of the service can process the booking for the same seat</li><li>If another request tries to book the same seat while the lock is held, it will fail to acquire the lock</li><li>The lock is released after the task is completed, ensuring other clients can acquire the lock</li></ul>
+<p class="key"><span>Distributed locks with Redis ensure that only one client can access a shared resource at a time across multiple instances by acquiring a lock stored in Redis.</span></p>
+</div></div></section>
+<section class="s"><div class="in"><div class="b"><svg class="pic" viewBox="0 0 360 306" role="img" aria-label="Three services ask Redis for the seat lock. One service gets the lock and updates the database. The others are denied." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101b3b"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c22f0c"/></marker></defs>
 <rect x="6" y="6" width="108" height="44" rx="10" fill="#e4ecfd"/><text x="60" y="33" text-anchor="middle">Service 1</text><rect x="126" y="6" width="108" height="44" rx="10" fill="#e4ecfd"/><text x="180" y="33" text-anchor="middle">Service 2</text><rect x="246" y="6" width="108" height="44" rx="10" fill="#e4ecfd"/><text x="300" y="33" text-anchor="middle">Service 3</text><path d="M60 52L130 88" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M180 52V88" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M300 52L230 88" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><rect x="100" y="92" width="160" height="50" rx="10" fill="#fcd9cd"/><text x="180" y="113" text-anchor="middle">Redis lock</text><text x="180" y="131" text-anchor="middle" font-size="13" font-weight="500">one lock per seat</text><path d="M140 144L92 190" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M220 144L268 190" fill="none" stroke="#c22f0c" stroke-width="2" marker-end="url(#b)"/><rect x="16" y="194" width="152" height="44" rx="10" fill="#dff3e8"/><text x="92" y="221" text-anchor="middle">Lock acquired</text><rect x="192" y="194" width="152" height="44" rx="10" fill="#fde4dc"/><text x="268" y="221" text-anchor="middle">Lock denied</text><path d="M92 240V262" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><rect x="16" y="262" width="152" height="40" rx="10" fill="#ffd21f"/><text x="92" y="287" text-anchor="middle">Database</text><text x="268" y="266" text-anchor="middle" font-size="13" font-weight="500" >Seat is already</text><text x="268" y="284" text-anchor="middle" font-size="13" font-weight="500" >being booked</text>
 </svg>
-<h3>Redis setup</h3>
-<ul><li>Add the <code>spring-boot-starter-data-redis</code> dependency to interact with Redis</li><li>Add the <code>spring-boot-starter-web</code> dependency for building RESTful APIs</li></ul>
-<pre class="code" tabindex="0"><code>@Configuration
-public class RedisConfig {
-
-    @Value("${redis.host}")
-    private String redisHost;
-
-    @Value("${redis.port}")
-    private int redisPort;
-
-    @Bean
-    public RedisTemplate&lt;String, Object&gt; redisTemplate(RedisConnectionFactory cf) {
-        RedisTemplate&lt;String, Object&gt; template = new RedisTemplate&lt;&gt;();
-        template.setConnectionFactory(cf);
-        template.setKeySerializer(new StringRedisSerializer());
-        template.setValueSerializer(new GenericJackson2JsonRedisSerializer());
-        return template;
-    }
-
-    @Bean
-    public RedisConnectionFactory redisConnectionFactory() {
-        RedisStandaloneConfiguration config =
-                new RedisStandaloneConfiguration(redisHost, redisPort);
-        return new JedisConnectionFactory(config);
-    }
-}</code></pre>
-<h3>Lock and release a seat</h3>
-<pre class="code" tabindex="0"><code>private static final String LOCK_PREFIX = "seat-lock:";
-private static final int LOCK_EXPIRATION_SECONDS = 600; <i>// 10 minutes</i>
-
-@Autowired
-private RedisTemplate&lt;String, Object&gt; redisTemplate;
-
-public boolean tryAcquireSeatLock(String showId, int seatNumber, String sessionId) {
-    String lockKey = LOCK_PREFIX + showId + ":" + seatNumber;
-    return acquireLock(lockKey, sessionId);
-}
-
-public void releaseSeatLock(String showId, int seatNumber, String sessionId) {
-    String lockKey = LOCK_PREFIX + showId + ":" + seatNumber;
-    releaseLock(lockKey, sessionId);
-}
-
-private boolean acquireLock(String lockKey, String sessionId) {
-    Boolean lockAcquired = redisTemplate.opsForValue()
-            .setIfAbsent(lockKey, sessionId, Duration.ofSeconds(LOCK_EXPIRATION_SECONDS));
-    return lockAcquired != null &amp;&amp; lockAcquired;
-}
-
-private void releaseLock(String lockKey, String sessionId) {
-    String lockValue = (String) redisTemplate.opsForValue().get(lockKey);
-    if (sessionId.equals(lockValue)) {
-        redisTemplate.delete(lockKey);
-    }
-}</code></pre>
-
-<div class="sum"><h2>Summary</h2>
-<p>To handle concurrent access to the same seat in a Java-based microservices system, you can use a combination of techniques like database locking (pessimistic locking), optimistic locking, and distributed locks.</p>
-<p>We showed code only for the distributed lock here, since it was the most appropriate of the three for the question asked.</p></div>
+</div></div></section>
+<section class="s"><div class="in"><div class="b"><h3>Redis setup</h3>
+<ul><li>Add the <em>spring-boot-starter-data-redis</em> dependency to interact with Redis</li><li>Add the <em>spring-boot-starter-web</em> dependency for building RESTful APIs</li></ul>
+<pre><span style="--i:0">@Configuration</span><span style="--i:0">public class RedisConfig {</span><span style="--i:0"> </span><span style="--i:4">    @Value(<wbr>"${redis.<wbr>host}")</span><span style="--i:4">    private String redisHost;</span></pre>
+</div></div></section>
+<section class="s"><div class="in"><div class="b"><pre><span style="--i:4">    @Value(<wbr>"${redis.<wbr>port}")</span><span style="--i:4">    private int redisPort;</span><span style="--i:0"> </span><span style="--i:4">    @Bean</span><span style="--i:4">    public RedisTemplate&lt;String, Object&gt; redisTemplate(<wbr>RedisConnectionFactory cf) {</span><span style="--i:8">        RedisTemplate&lt;String, Object&gt; template = new RedisTemplate&lt;&gt;();</span><span style="--i:8">        template.<wbr>setConnectionFactory(<wbr>cf);</span><span style="--i:8">        template.<wbr>setKeySerializer(<wbr>new StringRedisSerializer());</span><span style="--i:8">        template.<wbr>setValueSerializer(<wbr>new GenericJackson2JsonRedisSerializer());</span><span style="--i:8">        return template;</span><span style="--i:4">    }</span><span style="--i:0"> </span><span style="--i:4">    @Bean</span><span style="--i:4">    public RedisConnectionFactory redisConnectionFactory() {</span><span style="--i:8">        RedisStandaloneConfiguration config =</span><span style="--i:16">                new RedisStandaloneConfiguration(<wbr>redisHost, redisPort);</span><span style="--i:8">        return new JedisConnectionFactory(<wbr>config);</span><span style="--i:4">    }</span><span style="--i:0">}</span></pre>
+</div></div></section>
+<section class="s"><div class="in"><div class="b"><h3>Lock and release a seat</h3>
+<pre><span style="--i:0">private static final String LOCK_PREFIX = "seat-lock:";</span><span style="--i:0">private static final int LOCK_EXPIRATION_SECONDS = 600; <i>// 10 minutes</i></span><span style="--i:0"> </span><span style="--i:0">@Autowired</span><span style="--i:0">private RedisTemplate&lt;String, Object&gt; redisTemplate;</span><span style="--i:0"> </span><span style="--i:0">public boolean tryAcquireSeatLock(<wbr>String showId, int seatNumber, String sessionId) {</span><span style="--i:4">    String lockKey = LOCK_PREFIX + showId + ":" + seatNumber;</span><span style="--i:4">    return acquireLock(<wbr>lockKey, sessionId);</span><span style="--i:0">}</span></pre>
+</div></div></section>
+<section class="s"><div class="in"><div class="b"><pre><span style="--i:0">public void releaseSeatLock(<wbr>String showId, int seatNumber, String sessionId) {</span><span style="--i:4">    String lockKey = LOCK_PREFIX + showId + ":" + seatNumber;</span><span style="--i:4">    releaseLock(<wbr>lockKey, sessionId);</span><span style="--i:0">}</span><span style="--i:0"> </span><span style="--i:0">private boolean acquireLock(<wbr>String lockKey, String sessionId) {</span><span style="--i:4">    Boolean lockAcquired = redisTemplate.<wbr>opsForValue()</span><span style="--i:12">            .setIfAbsent(<wbr>lockKey, sessionId, Duration.<wbr>ofSeconds(<wbr>LOCK_EXPIRATION_SECONDS));</span><span style="--i:4">    return lockAcquired != null &amp;&amp; lockAcquired;</span><span style="--i:0">}</span><span style="--i:0"> </span><span style="--i:0">private void releaseLock(<wbr>String lockKey, String sessionId) {</span><span style="--i:4">    String lockValue = (String) redisTemplate.<wbr>opsForValue().get(<wbr>lockKey);</span><span style="--i:4">    if (sessionId.<wbr>equals(<wbr>lockValue)) {</span><span style="--i:8">        redisTemplate.<wbr>delete(<wbr>lockKey);</span><span style="--i:4">    }</span><span style="--i:0">}</span></pre>
+</div></div></section>
+<section class="s"><div class="in"><h2>Summary</h2><p class="tag"><span>Get Access, whatsapp – 9686945757</span><u>https://yellowcoder.in/</u></p><div class="b"><p>To handle concurrent access to the same seat in a Java-based microservices system, you can use a combination of techniques like database locking (pessimistic locking), optimistic locking, and distributed locks.</p>
+<p>We showed code only for the distributed lock here, since it was the most appropriate of the three for the question asked.</p>
+</div></div></section>
+<div class="end w3 t2"><p>Get 700+ Java interview questions with answers explained.</p><a class="btn" href="./#pricing">View plans →</a></div>
 </div>
-<div class="more"><div class="read"><h2>Want more answers like this?</h2><p>Get 700+ Java interview questions with answers explained.</p><a class="btn" href="./#pricing">View plans →</a></div></div>
 </main>
-<footer><div class="wide"><span>© YellowCoder.in · Java Interview Preparation</span><a href="./#topics">All sample questions</a></div></footer>
 </body>
 </html>
