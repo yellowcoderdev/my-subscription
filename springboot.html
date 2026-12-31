@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Spring Boot interview question with answer: How does versioning work in REST APIs or Spring Boot?">
+<title>How does versioning work in REST APIs or Spring Boot? | YellowCoder</title>
+<style>
+:root{--navy:#101b3b;--yellow:#ffd21f;--text:#2b3550}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:#fff;font-size:18px;line-height:1.65}
+a{color:inherit}
+a:focus-visible{outline:3px solid #ffbf00;outline-offset:4px;border-radius:6px}
+.wide{width:min(1180px,calc(100% - 40px));margin:auto}
+.read{width:min(760px,calc(100% - 40px));margin:auto}
+header .wide{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:27px;line-height:1.55;letter-spacing:-1.2px;color:var(--navy);text-decoration:none}
+.brand small{display:block;font-size:10px;letter-spacing:.1px;color:#5c6475;font-weight:700;margin-top:-5px}
+.mark{flex:none;width:38px;height:38px;border:5px solid #ffbf00;border-radius:11px;display:grid;place-items:center;transform:rotate(-4deg)}
+.mark:before{content:"";width:12px;height:12px;background:var(--navy);border-radius:3px;box-shadow:9px 8px 0 #ffbf00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--yellow);color:#111827;font-size:16px;line-height:1.3;font-weight:850;text-decoration:none}
+.btn:hover{box-shadow:0 8px 20px #15234a26}
+.top{background:#e4ecfd;padding:28px 0 52px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:var(--navy);text-underline-offset:4px}
+.top .read>.kind{margin:14px 0 8px;font-size:16px;font-weight:700;color:#3d4a6b}
+h1{margin:0;font-size:clamp(29px,4.6vw,44px);line-height:1.16;letter-spacing:-.025em;font-weight:850;color:var(--navy);text-wrap:balance}
+.top .read>.also{margin:16px 0 0;font-size:20px;line-height:1.5;color:var(--navy)}
+h2{margin:52px 0 14px;font-size:27px;line-height:1.25;letter-spacing:-.015em;color:var(--navy)}
+main .read>p{margin:0 0 18px}
+ul{margin:0 0 18px;padding-left:24px}li{margin:4px 0}li::marker{color:#1b64be}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+pre{margin:0 0 18px;padding:16px 18px;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+p code{padding:2px 6px;border-radius:6px;background:#eef2fb;color:var(--navy);overflow-wrap:anywhere}
+.pic{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.sum{margin-top:52px;padding:30px 32px 14px;border-radius:22px;background:#fff3c4;color:var(--navy)}
+.sum h2{margin-top:0}.sum p{margin:0 0 18px}
+.more{margin-top:64px;padding:48px 0;text-align:center;border-top:1px solid #e7eaf0}
+.more h2{margin:0 0 8px;font-size:clamp(27px,4vw,38px)}
+.more p{margin:0 0 24px}
+footer{background:#161616;color:#d2d2cd;padding:28px 0;font-size:14px}
+footer .wide{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+@media(max-width:650px){body{font-size:17px}.wide,.read{width:calc(100% - 32px)}.brand{font-size:22px}.mark{width:32px;height:32px;border-width:4px}header .wide{min-height:68px}header .btn{padding:10px 14px;font-size:14px;min-height:44px}.top{padding:14px 0 36px}h2{margin-top:42px;font-size:24px}.sum{padding:24px 20px 8px}pre{font-size:15px}}
+h3{margin:32px 0 10px;font-size:20px;line-height:1.3;color:var(--navy)}
+ol{margin:0 0 18px;padding-left:26px}ol li::marker{font-weight:700}
+.code{white-space:pre;overflow-x:auto;overflow-wrap:normal;font-size:15px}.code i{font-style:normal;color:#b9c6e6}.code:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+main .read>.key{padding:14px 18px;border-radius:14px;background:#e4ecfd;color:var(--navy);font-weight:600}
+.pic{margin-bottom:22px}.sum ul{margin-bottom:18px}
+@media(max-width:650px){.code{font-size:14px}h3{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wide"><a class="brand" href="./" aria-label="YellowCoder home"><span class="mark"></span><span>YellowCoder<small>Learn. Practice. Get Hired.</small></span></a><a class="btn" href="./#pricing">View plans</a></div></header>
+<main>
+<div class="top"><div class="read">
+<a class="back" href="./#topics">← All sample questions</a>
+<p class="kind">Spring Boot · Question 710</p>
+<h1>How does versioning work in REST APIs or Spring Boot?</h1>
+<p class="also">Five common ways to version an API, with code.</p>
+</div></div>
+<div class="read">
+<h2>Answer</h2>
+<p>The following strategies are used for API versioning:</p>
+<ol><li>Header versioning (X-API-Version)</li><li>URL path versioning</li><li>Query parameters</li><li>Accept header</li><li>Media type versioning</li></ol>
+
+<h2>1. Header versioning (X-API-Version)</h2>
+<p>The version is specified in the request header. The code below shows how to implement API versioning in a Spring Boot application using custom headers.</p>
+<h3>Client</h3>
+<pre class="code" tabindex="0"><code><i>// Create an HttpClient instance</i>
+HttpClient client = HttpClient.newHttpClient();
+
+<i>// Build the request with the X-API-VERSION header set to 1</i>
+HttpRequest request = HttpRequest.newBuilder()
+        .uri(URI.create("http://localhost:8080/person/header"))
+        .header("X-API-VERSION", "1")
+        .GET()
+        .build();
+
+<i>// Send the request and get the response</i>
+HttpResponse&lt;String&gt; response =
+    client.send(request, HttpResponse.BodyHandlers.ofString());
+
+<i>// Print the response status code and body</i>
+System.out.println("Status code: " + response.statusCode());
+System.out.println("Response body: " + response.body());</code></pre>
+<h3>Controller</h3>
+<pre class="code" tabindex="0"><code>@RestController
+public class PersonController {
+
+    @GetMapping(path = "/person/header", headers = "X-API-VERSION=1")
+    public PersonV1 getFirstVersionOfPersonRequestHeader() {
+        return new PersonV1("John Doe");
+    }
+
+    @GetMapping(path = "/person/header", headers = "X-API-VERSION=2")
+    public PersonV2 getSecondVersionOfPersonRequestHeader() {
+        return new PersonV2(new Name("John", "Doe"));
+    }
+}</code></pre>
+<ul><li><code>getFirstVersionOfPersonRequestHeader()</code> will be called when a request to /person/header is made with X-API-VERSION set to 1.</li><li><code>getSecondVersionOfPersonRequestHeader()</code> will be called when a request to /person/header is made with X-API-VERSION set to 2.</li></ul>
+
+<h2>2. URL path versioning</h2>
+<p>The version number is included in the URL path. This is one of the most common methods and makes the version explicit in the URI.</p>
+<pre class="code" tabindex="0"><code><i>// Version 1 of the API</i>
+@GetMapping("/v1/products")
+public ResponseEntity&lt;List&lt;Product&gt;&gt; getAllProductsV1() {
+    List&lt;Product&gt; products = new ArrayList&lt;&gt;();
+    <i>// Populate with data specific to version 1</i>
+    products.add(new Product(1, "Product A", "Desc A"));
+    return ResponseEntity.ok(products);
+}
+
+<i>// Version 2 of the API</i>
+@GetMapping("/v2/products")
+public ResponseEntity&lt;List&lt;Product&gt;&gt; getAllProductsV2() {
+    List&lt;Product&gt; products = new ArrayList&lt;&gt;();
+    <i>// Populate with data specific to version 2</i>
+    products.add(new Product(1, "Product A", "Desc A"));
+    products.add(new Product(2, "Product B", "Desc B"));
+    return ResponseEntity.ok(products);
+}</code></pre>
+
+<h2>3. Query parameters</h2>
+<p>The version number is passed as a query parameter.</p>
+<pre class="code" tabindex="0"><code>/api/products?version=1
+<i>// Points to version 1 of the getAllProducts method</i>
+
+/api/products?version=2
+<i>// Points to version 2 of the getAllProducts method</i></code></pre>
+<pre class="code" tabindex="0"><code>@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    @GetMapping
+    public ResponseEntity&lt;List&lt;Product&gt;&gt; getAllProducts(
+            @RequestParam(value = "version", defaultValue = "1") String version) {
+        List&lt;Product&gt; products = new ArrayList&lt;&gt;();
+        if ("2".equals(version)) {
+            <i>// Version 2 of the API</i>
+            products.add(new Product(1, "Product A", "Desc A"));
+            products.add(new Product(2, "Product B", "Desc B"));
+        } else {
+            <i>// Default to Version 1 of the API</i>
+            products.add(new Product(1, "Product A", "Desc A"));
+        }
+        return ResponseEntity.ok(products);
+    }
+}</code></pre>
+
+<h2>4. Accept header</h2>
+<p>Accept header versioning is a useful strategy for managing API versions while keeping URIs clean and readable.</p>
+<pre class="code" tabindex="0"><code>@Path("/payments")
+public class PaymentsResource {
+
+    @GET
+    @Produces("application/vnd.example.payments-v1+json")
+    public Response getPaymentsV1() {
+        <i>// Logic for version 1 of the API</i>
+        String response = "{\"version\": \"v1\", \"message\": "
+                + "\"Version 1 Payments Response\"}";
+        return Response.ok(response).build();
+    }
+
+    @GET
+    @Produces("application/vnd.example.payments-v2+json")
+    public Response getPaymentsV2() {
+        <i>// Logic for version 2 of the API</i>
+        String response = "{\"version\": \"v2\", \"message\": "
+                + "\"Version 2 Payments Response\"}";
+        return Response.ok(response).build();
+    }
+}</code></pre>
+<p>For version 1, send a request with the Accept header:</p>
+<pre class="code" tabindex="0"><code>GET /payments
+Accept: application/vnd.example.payments-v1+json</code></pre>
+<p>For version 2, send a request with the Accept header:</p>
+<pre class="code" tabindex="0"><code>GET /payments
+Accept: application/vnd.example.payments-v2+json</code></pre>
+<p>If the Accept header does not match any known versions, the server will return a 406 Not Acceptable status.</p>
+
+<h2>5. Media type versioning</h2>
+<p>Media type versioning involves specifying the version of your API directly in the Content-Type header of your requests.</p>
+<pre class="code" tabindex="0"><code>@RestController
+@RequestMapping("/api")
+public class ApiController {
+
+    @GetMapping(consumes = "application/json;v=1")
+    public String getV1(@RequestHeader("Content-Type") String cType) {
+        return "Response from API version 1";
+    }
+
+    @GetMapping(consumes = "application/json;v=2")
+    public String getV2(@RequestHeader("Content-Type") String cType) {
+        return "Response from API version 2";
+    }
+}</code></pre>
+<pre class="code" tabindex="0"><code>curl -H "Content-Type: application/json;v=1" http://localhost:8080/api
+
+curl -H "Content-Type: application/json;v=2" http://localhost:8080/api</code></pre>
+</div>
+<div class="more"><div class="read"><h2>Want more answers like this?</h2><p>Get 700+ Java interview questions with answers explained.</p><a class="btn" href="./#pricing">View plans →</a></div></div>
+</main>
+<footer><div class="wide"><span>© YellowCoder.in · Java Interview Preparation</span><a href="./#topics">All sample questions</a></div></footer>
+</body>
+</html>
