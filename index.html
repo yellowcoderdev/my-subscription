@@ -115,7 +115,10 @@ footer{padding-bottom:40px}
 .yc-state{background:#e2f8eb;color:#067b43;font-size:13px;font-weight:850;padding:5px 12px;border-radius:30px}
 .yc-left{margin:14px 0 0;font-size:20px;font-weight:850;color:var(--navy)}.yc-meta{margin:2px 0 20px;font-size:14px;color:var(--muted)}
 .yc-card .btn{margin-top:auto}.yc-card .btn+.btn{margin-top:10px}
-.yc-note{background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px;max-width:560px}.yc-note p{margin:0 0 16px}
+.yc-note{background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px;max-width:560px}.yc-note p{margin:0}.yc-note p+p{margin-top:8px}
+.yc-shop{margin:28px 0 14px;font-size:25px;letter-spacing:-.6px;color:var(--navy)}.yc-state.off{background:#eceef3;color:#4b5568}
+.yc-plans{list-style:none;margin:14px 0 20px;padding:0}.yc-plans li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}.yc-plans span{flex:1}.yc-plans strong{font-size:18px;color:var(--navy)}.yc-plans .btn{margin:0;padding:10px 18px;min-height:44px}
+.yc-locked,.yc-locked:hover{background:#eceef3;color:#626a7b;font:inherit;font-weight:850;cursor:not-allowed;transform:none;box-shadow:none}.yc-lock-note{margin:8px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .yc-foot{background:#161616;color:#fff;margin-top:56px;padding:44px 0 36px}
 .yc-foot-main{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}.yc-foot-main>div>strong{display:block;font-size:26px;line-height:1.2;margin-bottom:14px}
 .yc-foot nav{display:flex;flex-wrap:wrap;gap:0 28px;font-size:16px;font-weight:700}.yc-foot nav a{display:flex;align-items:center;min-height:44px}.yc-foot nav a:hover{text-decoration:underline}
@@ -792,7 +795,7 @@ if(floatingSocials && floatingSocials.parentElement!==document.body){document.bo
 var LOOKUP='https://script.google.com/macros/s/AKfycbxU4yorLTmt_YWuMigot2L9sUkjXWx0pVfIJCThD95XiyULOlFnWROMkYlxlWc9FFTl/exec';
 var CLIENT_ID='859785558178-dnmhfdtm08e0b7etk2313cnhfcdkmrlg.apps.googleusercontent.com';
 // Button shown on a product's card while it is active
-var OPEN={BE:{text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
+var OPEN={BE:{name:'Backend',text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
 function $(id){return document.getElementById(id)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function link(text,url,cls){var a=el('a','btn '+cls,text);a.href=url;return a}
@@ -807,12 +810,23 @@ var m=[];if(s.end)m.push('Valid till '+day(s.end));if(s.months)m.push(s.months+'
 c.appendChild(el('p','yc-meta',m.join(' · ')));
 var go=OPEN[s.code];if(go){var b=link(go.text,go.url,'btn-yellow');b.target='_blank';b.rel='noopener';c.appendChild(b)}
 if(!s.noEndDate&&s.daysLeft<=30)c.appendChild(link('Renew','#pricing','btn-outline'));return c}
+// Products for someone with no active subscription. Plans and prices come from the Pricing section.
+function shop(){
+$('yc-box').appendChild(el('h2','yc-shop','Available products'));var g=el('div','yc-grid');
+Object.keys(OPEN).forEach(function(k){
+var c=el('div','yc-card'),n=el('div','yc-name'),u=el('ul','yc-plans');n.appendChild(el('h2','',OPEN[k].name));n.appendChild(el('span','yc-state off','Not subscribed'));c.appendChild(n);
+document.querySelectorAll('#pricing .price-card').forEach(function(p){
+var li=el('li'),name=p.querySelector('h3').textContent,a=link('Get',p.querySelector('a').href,'btn-yellow');
+a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Get '+name);
+li.appendChild(el('span','',name));li.appendChild(el('strong','',p.querySelector('.price').firstChild.textContent.trim()));li.appendChild(a);u.appendChild(li)});
+c.appendChild(u);var b=el('button','btn yc-locked',OPEN[k].text);b.type='button';b.disabled=true;c.appendChild(b);c.appendChild(el('p','yc-lock-note','Opens after you subscribe'));g.appendChild(c)});
+$('yc-box').appendChild(g)}
 function show(r){
 if(!r.ok){say('Something went wrong','We could not load your subscriptions.');return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
 var on=r.subscriptions.filter(function(s){return s.active}),off=r.subscriptions.filter(function(s){return !s.active&&s.end});
 if(on.length){say('Welcome back',on.length===1?'Your active subscription':'Your active subscriptions',r.email);var g=el('div','yc-grid');on.forEach(function(s){g.appendChild(card(s))});return $('yc-box').appendChild(g)}
-if(off.length){say('Welcome back','You have no active subscription right now.',r.email);return note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}),link('Renew','#pricing','btn-yellow'))}
-say('Welcome to YellowCoder','We could not find a subscription for this account.',r.email);note(['If you paid using a different email, choose Switch account and use that one.'],link('See plans','#pricing','btn-yellow'))}
+if(off.length){say('Welcome back','You have no active subscription right now.',r.email);note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}));return shop()}
+say('Welcome to YellowCoder','We could not find a subscription for this account.',r.email);note(['If you paid using a different email, choose Switch account and use that one.']);shop()}
 function start(){
 var small=window.matchMedia('(max-width:650px)').matches,g=google.accounts.id;
 g.initialize({client_id:CLIENT_ID,callback:signedIn,auto_select:false,ux_mode:'popup'});
