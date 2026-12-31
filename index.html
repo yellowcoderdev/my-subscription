@@ -899,7 +899,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 (function(){var b=document.querySelector('.ios-float'),m=document.querySelector('.ios-msg'),t;if(!b)return;b.addEventListener('click',function(){clearTimeout(t);m.textContent='Getting live on 14 Feb';t=setTimeout(function(){m.textContent='';},3000);});})();
 
 // Testimonials: show the first 12, reveal the rest on request.
-(function(){var g=document.querySelector('.testimonial-grid'),b=document.getElementById('more-quotes');if(!g||!b)return;var total=g.querySelectorAll('.testimonial-card').length;function set(open){g.classList.toggle('collapsed',!open);b.setAttribute('aria-expanded',String(open));b.textContent=open?'Show fewer':'Show all '+total+' messages';}b.hidden=false;set(false);b.addEventListener('click',function(){var open=g.classList.contains('collapsed');set(open);if(!open)document.getElementById('testimonials').scrollIntoView();});})();
+(function(){var g=document.querySelector('.testimonial-grid'),b=document.getElementById('more-quotes');if(!g||!b)return;var total=g.querySelectorAll('.testimonial-card').length;function set(open){g.classList.toggle('collapsed',!open);b.setAttribute('aria-expanded',String(open));b.textContent=open?'Show fewer':'Show all '+total+' offer letter messages';}b.hidden=false;set(false);b.addEventListener('click',function(){var open=g.classList.contains('collapsed');set(open);if(!open)document.getElementById('testimonials').scrollIntoView();});})();
 
 var floatingSocials=document.querySelector('.floating-socials');
 if(floatingSocials && floatingSocials.parentElement!==document.body){document.body.appendChild(floatingSocials);}
