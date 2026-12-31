@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Spring Security interview question with answer: Someone gets a valid token from another user and hits your API from Postman. How do you stop it?">
+<title>Someone gets a valid token from another user and hits your API from Postman. How do you stop it? | YellowCoder</title>
+<style>
+:root{--navy:#101b3b;--yellow:#ffd21f;--text:#2b3550}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:#fff;font-size:18px;line-height:1.65}
+a{color:inherit}
+a:focus-visible{outline:3px solid #ffbf00;outline-offset:4px;border-radius:6px}
+.wide{width:min(1180px,calc(100% - 40px));margin:auto}
+.read{width:min(760px,calc(100% - 40px));margin:auto}
+header .wide{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:27px;line-height:1.55;letter-spacing:-1.2px;color:var(--navy);text-decoration:none}
+.brand small{display:block;font-size:10px;letter-spacing:.1px;color:#5c6475;font-weight:700;margin-top:-5px}
+.mark{flex:none;width:38px;height:38px;border:5px solid #ffbf00;border-radius:11px;display:grid;place-items:center;transform:rotate(-4deg)}
+.mark:before{content:"";width:12px;height:12px;background:var(--navy);border-radius:3px;box-shadow:9px 8px 0 #ffbf00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--yellow);color:#111827;font-size:16px;line-height:1.3;font-weight:850;text-decoration:none}
+.btn:hover{box-shadow:0 8px 20px #15234a26}
+.top{background:#e4ecfd;padding:28px 0 52px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:var(--navy);text-underline-offset:4px}
+.top .read>.kind{margin:14px 0 8px;font-size:16px;font-weight:700;color:#3d4a6b}
+h1{margin:0;font-size:clamp(29px,4.6vw,44px);line-height:1.16;letter-spacing:-.025em;font-weight:850;color:var(--navy);text-wrap:balance}
+.top .read>.also{margin:16px 0 0;font-size:20px;line-height:1.5;color:var(--navy)}
+h2{margin:52px 0 14px;font-size:27px;line-height:1.25;letter-spacing:-.015em;color:var(--navy)}
+main .read>p{margin:0 0 18px}
+ul{margin:0 0 18px;padding-left:24px}li{margin:4px 0}li::marker{color:#1b64be}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+pre{margin:0 0 18px;padding:16px 18px;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+p code{padding:2px 6px;border-radius:6px;background:#eef2fb;color:var(--navy);overflow-wrap:anywhere}
+.pic{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.sum{margin-top:52px;padding:30px 32px 14px;border-radius:22px;background:#fff3c4;color:var(--navy)}
+.sum h2{margin-top:0}.sum p{margin:0 0 18px}
+.more{margin-top:64px;padding:48px 0;text-align:center;border-top:1px solid #e7eaf0}
+.more h2{margin:0 0 8px;font-size:clamp(27px,4vw,38px)}
+.more p{margin:0 0 24px}
+footer{background:#161616;color:#d2d2cd;padding:28px 0;font-size:14px}
+footer .wide{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+@media(max-width:650px){body{font-size:17px}.wide,.read{width:calc(100% - 32px)}.brand{font-size:22px}.mark{width:32px;height:32px;border-width:4px}header .wide{min-height:68px}header .btn{padding:10px 14px;font-size:14px;min-height:44px}.top{padding:14px 0 36px}h2{margin-top:42px;font-size:24px}.sum{padding:24px 20px 8px}pre{font-size:15px}}
+h3{margin:32px 0 10px;font-size:20px;line-height:1.3;color:var(--navy)}
+ol{margin:0 0 18px;padding-left:26px}ol li::marker{font-weight:700}
+.code{white-space:pre;overflow-x:auto;overflow-wrap:normal;font-size:15px}.code i{font-style:normal;color:#b9c6e6}.code:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+main .read>.key{padding:14px 18px;border-radius:14px;background:#e4ecfd;color:var(--navy);font-weight:600}
+.pic{margin-bottom:22px}.sum ul{margin-bottom:18px}
+@media(max-width:650px){.code{font-size:14px}h3{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wide"><a class="brand" href="./" aria-label="YellowCoder home"><span class="mark"></span><span>YellowCoder<small>Learn. Practice. Get Hired.</small></span></a><a class="btn" href="./#pricing">View plans</a></div></header>
+<main>
+<div class="top"><div class="read">
+<a class="back" href="./#topics">← All sample questions</a>
+<p class="kind">Spring Security · Question 721</p>
+<h1>Someone gets a valid token from another user and hits your API from Postman. How do you stop it?</h1>
+<p class="also">The POST request is valid, so the data gets inserted in the DB. Is there any way to avoid this by adding extra checks?</p>
+</div></div>
+<div class="read">
+<h2>Answer</h2>
+<p>Yes, if someone gets a valid JWT token (e.g., by stealing it), they can send valid requests (like a POST to create data) using tools like Postman, unless you implement extra security checks.</p>
+<p>To prevent this kind of abuse, you can add extra layers of validation beyond just token verification. Here are multiple effective techniques you can use:</p>
+<ul><li>Origin/Referer header validation</li><li>CSRF protection</li><li>Rate limiting</li><li>Stronger auth and authorization</li></ul>
+
+<h2>How an attacker gets the JWT and misuses it</h2>
+<ol><li>Attacker obtains a valid JWT (e.g., via XSS, insecure storage, network leak).</li><li>Attacker uses Postman or a script to send a POST request to your API with this token.</li><li>Result: your backend sees a valid token and processes the request — potentially inserting or modifying data in the DB.</li></ol>
+
+<h2>How it happens</h2>
+<h3>Cross-Site Scripting (XSS)</h3>
+<ul><li>Attacker injects malicious JS into your frontend and steals the JWT from localStorage or sessionStorage.</li><li>Applies to frontend apps storing JWT in browser storage.</li></ul>
+<h3>Insecure storage on client</h3>
+<ul><li>Token is stored in a way that other apps or scripts on the device can access it. E.g., stored in localStorage and accessed by a browser extension.</li><li>Applies to browsers, mobile and desktop.</li></ul>
+<h3>Token leakage in URLs or logs</h3>
+<ul><li>JWT is passed as a query param, and ends up in logs, referrer headers, or browser history.</li><li>Caused by poor implementation practices.</li></ul>
+<h3>Man-in-the-middle (MitM) attacks</h3>
+<ul><li>Token is intercepted during transmission due to lack of HTTPS or on compromised networks.</li><li>Applies to apps not using HTTPS.</li></ul>
+<h3>Browser extensions</h3>
+<ul><li>Malicious browser extensions can read browser storage or inject scripts.</li></ul>
+<h3>Server-side token leaks</h3>
+<ul><li>Backend accidentally logs or exposes tokens (e.g., in error responses).</li><li>Caused by backend bugs.</li></ul>
+
+<h2>1. Origin/Referer header validation</h2>
+<ul><li>Helpful for browser-based apps. The server can validate the <code>Origin</code> or <code>Referer</code> HTTP header to determine where a request originated.</li><li>If the header's value doesn't match the expected domain of your application, the server can reject the request to prevent unauthorized access.</li><li>Reject requests where Origin or Referer headers don't match your trusted domain.</li></ul>
+<pre class="code" tabindex="0"><code>String origin = request.getHeader("Origin");
+if (!"https://your-app.com".equals(origin)) {
+    response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid origin");
+    return;
+}</code></pre>
+
+<h2>2. CSRF protection</h2>
+<ul><li>Cross-Site Request Forgery (CSRF) tokens help prevent unauthorized actions from being performed on behalf of an authenticated user.</li><li>When a user accesses a form, the server generates a unique, secret token and embeds it in the form. This token is submitted along with the form data, and the server verifies its validity before processing the request.</li><li>Since the token is generated by the server and included only when the user accesses your form page, another site cannot replicate your form — it won't have access to the valid token and therefore won't be able to successfully submit requests to your site.</li></ul>
+<svg class="pic" viewBox="0 0 360 236" role="img" aria-label="A genuine user opens the form, gets a CSRF token from the server and the request is accepted. A malicious user sends a POST without the token and the server rejects it." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101b3b"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c22f0c"/></marker></defs>
+<rect x="4" y="20" width="96" height="54" rx="10" fill="#dff3e8"/><text x="52" y="43" text-anchor="middle">Genuine</text><text x="52" y="61" text-anchor="middle" font-size="13" font-weight="500">user</text><rect x="132" y="20" width="96" height="54" rx="10" fill="#e4ecfd"/><text x="180" y="52" text-anchor="middle">Browser</text><rect x="260" y="20" width="96" height="54" rx="10" fill="#ffd21f"/><text x="308" y="52" text-anchor="middle">Server</text><path d="M102 47H128" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M230 38H256" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M258 58H232" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><text x="244" y="96" text-anchor="middle" font-size="13" font-weight="500" >Form + CSRF token</text><rect x="4" y="164" width="96" height="54" rx="10" fill="#fde4dc"/><text x="52" y="187" text-anchor="middle">Malicious</text><text x="52" y="205" text-anchor="middle" font-size="13" font-weight="500">user</text><path d="M102 190H308V78" fill="none" stroke="#c22f0c" stroke-width="2" marker-end="url(#b)"/><circle cx="308" cy="138" r="13" fill="#c22f0c"/><path d="M303 133l10 10M313 133l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="200" y="180" text-anchor="middle" font-size="13" font-weight="500" >POST without CSRF token</text><text x="200" y="212" text-anchor="middle" font-size="13" font-weight="500" fill="#a82508" style="font-weight:700">Rejected</text>
+</svg>
+<h3>Flow for a genuine user</h3>
+<ol><li>Genuine user visits a form page on the website.</li><li>The browser requests the form from the server.</li><li>The server sends back the form along with a unique CSRF token, which is embedded in the form.</li><li>When the form is submitted, the token is included in the request, and the server verifies the token, allowing the request to proceed.</li></ol>
+<h3>Flow for a malicious user</h3>
+<ol><li>The malicious user tries to submit a POST request without the CSRF token.</li><li>Since the request lacks a valid token, the server rejects it, preventing unauthorized actions.</li></ol>
+<h3>Purpose of the CSRF token</h3>
+<ul><li>Prevents unauthorized commands from being performed on behalf of an authenticated user.</li><li>Validates that the request comes from the original site where the form/token was issued.</li></ul>
+
+<h2>3. Rate limiting</h2>
+<ul><li>Implement rate limiting to cap requests per user or IP over a short time window.</li><li>Helps prevent abuse, brute force, and automated attacks.</li><li>Monitor for unusual activity, such as requests from unexpected geolocations or IPs, or a sudden surge in traffic from a single user.</li></ul>
+
+<h2>4. Stronger auth and authorization</h2>
+<ul><li>Use short-lived authentication tokens with regular refresh cycles.</li><li>Apply strict authorization checks on every API endpoint.</li><li>Ensure users can only perform actions they're authorized for.</li><li>Implement multi-factor authentication (MFA) for sensitive operations or high-privilege accounts.</li></ul>
+
+<div class="sum"><h2>Summary</h2>
+<p>No single method guarantees absolute protection against a determined attacker with a valid token. Combining several of these measures significantly increases the difficulty of unauthorized access and manipulation.</p></div>
+</div>
+<div class="more"><div class="read"><h2>Want more answers like this?</h2><p>Get 700+ Java interview questions with answers explained.</p><a class="btn" href="./#pricing">View plans →</a></div></div>
+</main>
+<footer><div class="wide"><span>© YellowCoder.in · Java Interview Preparation</span><a href="./#topics">All sample questions</a></div></footer>
+</body>
+</html>
