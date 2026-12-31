@@ -127,13 +127,31 @@ section.hero{padding-top:0}.hero .hero-grid{padding-top:28px}
 .yc-mine h1{margin:0 0 6px;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-1.6px;font-weight:950;color:var(--navy)}
 .yc-lead{margin:0;font-size:18px;color:#4b5568}.yc-who{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:4px 0 20px;font-size:14px;color:#4b5568;overflow-wrap:anywhere}
 .yc-who button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:850;color:var(--navy);text-decoration:underline;cursor:pointer}
-.yc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.yc-mine{background:#fff}
+.yc-hello{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:end;margin-bottom:26px;padding-left:44px;border-radius:26px;background:linear-gradient(90deg,#fff6d3,#ffefb0);overflow:hidden}
+.yc-hi{align-self:center;padding:30px 0}.yc-hello h1{margin:0 0 8px}.yc-hello .yc-lead{font-size:21px;font-weight:650;color:#3d4660}
+.yc-hello .yc-who{margin:12px 0 0;font-size:16px;color:var(--navy)}.yc-mail{display:inline-flex;align-items:center;gap:10px;min-width:0}.yc-mail:empty{display:none}
+.yc-mail:before{content:"";flex:none;width:22px;height:16px;border-radius:3px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M2 3l9 6 9-6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
+.yc-mail:not(:empty)+button{padding-left:16px;border-left:2px solid #101b3b55;min-height:26px;color:#174ea6}
+.yc-art{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:950px){.yc-mail:not(:empty)+button{padding-left:0;border-left:0}}
+@media(max-width:760px){.yc-hello{grid-template-columns:1fr;gap:0;padding:0 20px;border-radius:22px}.yc-hi{padding:24px 0 6px}.yc-hello .yc-lead{font-size:18px}.yc-hello .yc-who{gap:6px 14px}.yc-mail:not(:empty)+button{min-height:44px;padding-left:0;border-left:0}.yc-art{max-width:260px;margin:0 auto}}
 .yc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px}
 .yc-name{display:flex;justify-content:space-between;align-items:center;gap:12px}.yc-name h2{margin:0;font-size:25px;letter-spacing:-.6px;color:var(--navy)}
 .yc-state{white-space:nowrap;background:#e2f8eb;color:#067b43;font-size:13px;font-weight:850;padding:5px 12px;border-radius:30px}
 .yc-left{margin:14px 0 0;font-size:20px;font-weight:850;color:var(--navy)}.yc-valid{margin:16px 0 8px;padding:10px 14px;border-radius:12px;background:#fff3b8;color:var(--navy);font-size:16px}.yc-valid strong{font-size:18px;font-weight:900;white-space:nowrap}.yc-meta{margin:2px 0 20px;font-size:14px;color:var(--muted)}
 .yc-card .btn{margin-top:auto}.yc-card .btn+.btn{margin-top:10px}
 .yc-note{background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px;max-width:560px}.yc-note p{margin:0}.yc-note p+p{margin-top:8px}
+.yc-grid{display:flex;flex-wrap:wrap;align-items:stretch;gap:18px}.yc-grid>.yc-card{flex:1 1 250px;min-width:0}
+.yc-grid>.yc-live{flex:2.2 1 500px;flex-direction:row;gap:22px;padding:12px 22px 12px 12px;border-radius:26px}
+.yc-panel{position:relative;flex:0 0 38%;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px 58px;border-radius:18px;background:linear-gradient(135deg,#2b4384,#0d1b45 45%,#0a1536);color:#fff;text-align:center;overflow:hidden}
+.yc-panel>*{position:relative}.yc-panel>.yc-wavebg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:52px}.yc-code{width:66px;height:44px}
+.yc-panel h2{margin:10px 0 4px;font-size:27px;line-height:1.15;letter-spacing:-.6px;color:#fff}.yc-panel p{margin:0;font-size:14px;line-height:1.35;color:#e4e9f7;text-wrap:balance}
+.yc-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.yc-info .yc-state{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:6px 16px 6px 9px;font-size:16px;background:#def7e5}
+.yc-row{display:flex;align-items:center;gap:13px;padding:11px 0;border-top:1px solid #dfe4ef;font-size:16px;line-height:1.3;color:#3d4660}.yc-row svg{flex:none;width:28px;height:28px}.yc-row strong{display:block;font-size:24px;line-height:1.2;letter-spacing:-.4px;color:var(--navy)}
+.yc-card.yc-live .btn{margin-top:4px;min-height:52px}.yc-card.yc-live .btn+.btn{margin-top:10px}.yc-move{width:100%}.yc-move svg{flex:none;width:22px;height:22px}.yc-move svg:last-child{margin-left:auto}.yc-move svg:first-child{margin-left:auto}
+@media(max-width:560px){.yc-grid>.yc-live{flex-direction:column;gap:12px;padding:12px}.yc-panel{flex:none;max-width:none;padding:18px 14px 50px}.yc-info{padding:4px 8px 8px}}
 #pricing+#pay h2{text-align:center}
 #pay{padding:56px 0;scroll-margin-top:78px}.ycp h2{margin:0 0 24px;font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-1.2px;color:var(--navy)}
 .ycp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
@@ -205,7 +223,16 @@ section.hero{padding-top:0}.hero .hero-grid{padding-top:28px}
   </div>
 </header>
 <main>
-<section class="yc-mine" id="mine" aria-live="polite" hidden><div class="wrap"><h1 id="yc-title"></h1><p class="yc-lead" id="yc-lead"></p><p class="yc-who"><span id="yc-email"></span><button type="button" id="yc-switch">Switch account</button></p><div id="yc-box"></div></div></section>
+<section class="yc-mine" id="mine" aria-live="polite" hidden><div class="wrap"><div class="yc-hello"><div class="yc-hi"><h1><span id="yc-title"></span><span id="yc-wave" aria-hidden="true"> 👋</span></h1><p class="yc-lead" id="yc-lead"></p><p class="yc-who"><span class="yc-mail" id="yc-email"></span><button type="button" id="yc-switch">Switch account</button></p></div><svg class="yc-art" viewBox="0 0 440 250" aria-hidden="true" font-family="inherit"><circle cx="352" cy="262" r="124" fill="#ffd95a"/><g fill="none" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"><path d="M52 62L34 48M76 40L68 18M106 34L110 12"/></g>
+<path d="M150 236q-4 -78 44 -92h64q50 12 50 92z" fill="#17264f" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 180Q104 172 92 104" fill="none" stroke="#101b3b" stroke-width="46" stroke-linecap="round"/><path d="M160 180Q104 172 92 104" fill="none" stroke="#17264f" stroke-width="38" stroke-linecap="round"/>
+<path d="M70 98q-6 -34 12 -38q24 -6 34 6q8 14 0 34q-24 10 -46 -2z" fill="#f3bd94" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 62v16M97 60v16M109 65v13" fill="none" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M190 148q36 34 72 0l-4 -12h-64z" fill="#22346b" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 126h28v20q-14 12 -28 0z" fill="#e0a378"/>
+<circle cx="177" cy="96" r="11" fill="#f3bd94" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="275" cy="96" r="11" fill="#f3bd94" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 78q0 -34 46 -34t46 34v18q0 40 -46 40t-46 -40z" fill="#f3bd94" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 92q-14 -34 4 -52q-4 -8 -10 -10q16 -2 22 2q8 -18 34 -20q-4 6 -2 10q22 -10 40 6q-8 0 -10 4q22 6 24 28q2 18 -6 32q-6 -10 -8 -24q-12 4 -20 -8q-8 12 -22 8q-6 -2 -10 -10q-10 16 -26 14q-8 6 -10 20z" fill="#14203f" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M197 92q8 -9 16 0M239 92q8 -9 16 0" fill="none" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 107h30q-2 17 -15 17t-15 -17z" fill="#fff" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.500"/><circle cx="196" cy="107" r="6" fill="#ee9c7c" opacity=".7"/><circle cx="256" cy="107" r="6" fill="#ee9c7c" opacity=".7"/>
+<rect x="258" y="178" width="26" height="26" rx="8" fill="none" stroke="#ffc21a" stroke-width="6" transform="rotate(-4 271 191)"/>
+<path d="M96 170h132q8 0 10 8l12 60h-146l-18 -58q-2 -10 10 -10z" fill="#c9d3e8" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="156" y="191" width="24" height="24" rx="8" fill="none" stroke="#ffbf00" stroke-width="6" transform="rotate(-4 168 203)"/><path d="M70 239h300" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+<g transform="rotate(-7 372 60)" fill="#101b3b" text-anchor="middle" font-style="italic" font-size="25" font-weight="800"><text x="368" y="48">Keep</text><text x="368" y="80">Learning!</text></g><path d="M322 97q44 -14 92 -9" fill="none" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.500"/></svg></div><div id="yc-box"></div></div></section>
 <!-- Payment codes. The amounts are inside the QR codes, so make new codes whenever a price changes. -->
 <section class="hero" id="home">
   <div class="wrap hero-grid">
@@ -942,7 +969,7 @@ if(floatingSocials && floatingSocials.parentElement!==document.body){document.bo
 var LOOKUP='https://script.google.com/macros/s/AKfycbxU4yorLTmt_YWuMigot2L9sUkjXWx0pVfIJCThD95XiyULOlFnWROMkYlxlWc9FFTl/exec';
 var CLIENT_ID='859785558178-dnmhfdtm08e0b7etk2313cnhfcdkmrlg.apps.googleusercontent.com';
 // Button shown on a product's card while it is active
-var OPEN={BE:{name:'Backend',text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
+var OPEN={BE:{name:'Backend',about:'Master Java Back\u2011End Development',text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
 // Products shown greyed out as "Inactive". To launch one, take it out of this list and add it to OPEN above.
 var INACTIVE=[['Frontend','Move to frontend'],['Gen AI','Move to Gen AI']];
 function $(id){return document.getElementById(id)}
@@ -952,18 +979,29 @@ function day(iso){var p=iso.split('-');return Number(p[2])+' '+['Jan','Feb','Mar
 function member(on){$('signin').hidden=$('signin-top').hidden=$('hint').hidden=on;$('mine').hidden=$('mine-link').hidden=!on;
 // Payment steps: under the products when signed in, under the prices for everyone else
 $(on?'mine':'pricing').after($('pay'))}
-function say(title,lead,email){member(true);$('yc-title').textContent=title;$('yc-lead').textContent=lead;$('yc-email').textContent=email||'';$('yc-box').textContent=''}
+function say(title,lead,email){member(true);$('yc-title').textContent=title;$('yc-wave').hidden=title!=='Welcome back';$('yc-lead').textContent=lead;$('yc-email').textContent=email||'';$('yc-box').textContent=''}
 function note(lines,button){var n=el('div','yc-note');lines.forEach(function(l){n.appendChild(el('p','',l))});if(button)n.appendChild(button);$('yc-box').appendChild(n)}
 // Opens a Google page in the account that signed in here, even when the browser has several accounts
 function inAccount(url,email){return email?'https://accounts.google.com/AccountChooser?Email='+encodeURIComponent(email)+'&continue='+encodeURIComponent(url):url}
+// Drawings for the active plan tile
+var ART={code:'<svg class="yc-code" viewBox="0 0 66 44" aria-hidden="true"><path d="M19 8L5 22l14 14M47 8l14 14-14 14M38 4L28 40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+wave:'<svg class="yc-wavebg" viewBox="0 0 220 52" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40Q170 4 220 16V52H100z" fill="#8a7430"/><path d="M0 10Q48 0 96 26T220 28V52H0z" fill="#ffc400"/></svg>',
+tick:'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#067b43"/><path d="M5.500 10.300l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+date:'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2.500" y="5" width="23" height="20.500" rx="3.500" fill="#fff" stroke="#101b3b" stroke-width="2.400"/><path d="M2.500 11.500h23V8.500a3.500 3.500 0 0 0-3.500-3.500h-16a3.500 3.500 0 0 0-3.500 3.500z" fill="#101b3b"/><path d="M8.500 2v5M19.500 2v5" stroke="#101b3b" stroke-width="2.600" stroke-linecap="round"/><path d="M7 15h3.500v3H7zM12.300 15h3.500v3h-3.500zM17.600 15h3.500v3h-3.500zM7 19.800h3.500v3H7zM12.300 19.800h3.500v3h-3.500z" fill="#ffbf00"/></svg>',
+plan:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 21L2 8.500l6.500 5L14 5l5.500 8.500 6.500-5L24 21z" fill="#ffbf00"/><path d="M4 23h20v2.500H4z" fill="#ffbf00"/></svg>',
+swap:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.500L20.500 9M20.500 3.500V9H15M20 13a8 8 0 0 1-14 4.500L3.500 15M3.500 20.500V15H9" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function art(k){var t=document.createElement('template');t.innerHTML=ART[k];return t.content.firstChild}
+function row(icon,text,big){var r=el('div','yc-row'),d=el('div','',text);r.appendChild(art(icon));if(big)d.appendChild(el('strong','',big));r.appendChild(d);return r}
 function card(s,email){
-var c=el('div','yc-card'),n=el('div','yc-name');n.appendChild(el('h2','',s.name));n.appendChild(el('span','yc-state','Active'));c.appendChild(n);
-if(s.noEndDate)c.appendChild(el('p','yc-left','No end date'));
-if(s.end){var v=el('p','yc-valid','Valid till ');v.appendChild(el('strong','',day(s.end)));c.appendChild(v)}
+var go=OPEN[s.code],c=el('div','yc-card yc-live'),p=el('div','yc-panel'),i=el('div','yc-info'),st=el('span','yc-state');
+p.appendChild(art('wave'));p.appendChild(art('code'));p.appendChild(el('h2','',s.name));if(go&&go.about)p.appendChild(el('p','',go.about));c.appendChild(p);
+st.appendChild(art('tick'));st.appendChild(document.createTextNode('Active'));i.appendChild(st);
+if(s.end)i.appendChild(row('date','Valid till',day(s.end)));else if(s.noEndDate)i.appendChild(row('date','','No end date'));
 var m=[];if(s.months)m.push(s.months+'-month plan');if(s.paid)m.push('₹'+s.paid+' paid'+(s.paidWith.length?' with '+s.paidWith.join(', '):''));
-c.appendChild(el('p','yc-meta',m.join(' · ')));
-var go=OPEN[s.code];if(go){var b=link(go.text,inAccount(go.url,email),'btn-yellow');b.target='_blank';b.rel='noopener';c.appendChild(b)}
-if(!s.noEndDate&&s.daysLeft<=30)c.appendChild(link('Renew','#pricing','btn-outline'));return c}
+if(m.length)i.appendChild(row('plan',m.join(' • ')));
+if(go){var b=link('',inAccount(go.url,email),'btn-yellow yc-move');b.appendChild(art('swap'));b.appendChild(el('span','',go.text));b.appendChild(art('next'));b.target='_blank';b.rel='noopener';i.appendChild(b)}
+if(!s.noEndDate&&s.daysLeft<=30)i.appendChild(link('Renew','#pricing','btn-outline'));c.appendChild(i);return c}
 // Products for someone with no active subscription. Plans and prices come from the Pricing section.
 function inactive(g){INACTIVE.forEach(function(p){
 var c=el('div','yc-card yc-off'),n=el('div','yc-name');n.appendChild(el('h2','',p[0]));n.appendChild(el('span','yc-state off','Inactive'));c.appendChild(n);
