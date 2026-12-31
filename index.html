@@ -121,7 +121,21 @@ footer{padding-bottom:40px}
 .yc-locked,.yc-locked:hover{background:#eceef3;color:#626a7b;font:inherit;font-weight:850;cursor:not-allowed;transform:none;box-shadow:none}.yc-lock-note{margin:8px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .final-cta.yc-soft{background:#e4edfd;color:var(--navy);margin-top:28px}.final-cta.yc-soft>p{color:#4b5568}
 .final-cta.yc-plain{background:#fff;color:var(--navy);padding-top:0;padding-bottom:0}.final-cta.yc-plain p{color:var(--muted)}
-.yc-foot{background:#161616;color:#fff;margin-top:56px;padding:44px 0 36px}
+.yc-foot{background:#161616;color:#fff;margin-top:56px;padding:44px 0 104px}
+/* Chat box, bottom left */
+.ycb-open{position:fixed;left:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:2147483646;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 20px 0 16px;border:2px solid #fff;border-radius:99px;background:var(--navy);color:#fff;font:inherit;font-weight:850;font-size:16px;cursor:pointer;box-shadow:0 8px 22px #101b3b40}
+.ycb-hi{position:fixed;left:20px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147483646;display:flex;align-items:center;gap:4px;max-width:270px;padding:4px 4px 4px 16px;border-radius:16px 16px 16px 4px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;line-height:1.35;box-shadow:0 8px 28px #101b3b38}
+.ycb-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:400 26px/1 Arial,sans-serif;cursor:pointer}
+.ycb{position:fixed;left:20px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147483647;padding:0;width:350px;max-width:calc(100vw - 28px);height:480px;max-height:calc(100vh - 112px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 60px #101b3b55}
+.ycb-top{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;background:var(--navy);color:#fff;font-size:17px;font-weight:900}
+.ycb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#f1f5fd}
+.ycb-log p{margin:0;max-width:88%;padding:10px 14px;border-radius:4px 16px 16px 16px;background:#fff;color:var(--ink);font-size:15px;line-height:1.45}
+.ycb-log p.me{align-self:flex-end;border-radius:16px 4px 16px 16px;background:var(--navy);color:#fff}
+.ycb-go{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--yellow);color:#111827;font-size:15px;font-weight:850}
+.ycb-pick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.ycb-pick button{min-height:44px;padding:0 15px;border:2px solid var(--navy);border-radius:99px;background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:800;cursor:pointer}.ycb-pick button:hover{background:#fff8d9}
+.ycb-open:focus-visible,.ycb button:focus-visible,.ycb a:focus-visible,.ycb-hi button:focus-visible{outline:3px solid var(--yellow2);outline-offset:2px}
+@media(max-width:650px){.ycb-open,.ycb-hi,.ycb{left:14px}.ycb-open{min-height:48px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.ycb,.ycb-hi{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.ycb{width:calc(100vw - 28px)}}
 .yc-foot-main{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}.yc-foot-main>div>strong{display:block;font-size:26px;line-height:1.2;margin-bottom:14px}
 .yc-foot nav{display:flex;flex-wrap:wrap;gap:0 28px;font-size:16px;font-weight:700}.yc-foot nav a{display:flex;align-items:center;min-height:44px}.yc-foot nav a:hover{text-decoration:underline}
 .yc-foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:32px;padding-top:20px;border-top:1px solid #ffffff30;font-size:13px;color:#c9c9c4}
@@ -826,6 +840,43 @@ say('Welcome back','Loading your subscriptions…');window.scrollTo(0,0);
 fetch(LOOKUP,{method:'POST',body:r.credential,credentials:'omit'}).then(function(x){return x.json()}).then(show).catch(function(){show({ok:false})})}
 $('yc-switch').onclick=function(){google.accounts.id.disableAutoSelect();member(false);window.scrollTo(0,0)};
 setTimeout(function(){if(!window.google||!google.accounts)$('signin').textContent='Google sign-in did not load. Check your connection, turn off any ad blocker for this page, and reload.'},8000);
+</script>
+<div class="ycb-hi" id="ycb-hi" hidden><span>Hi! Looking for our app or website?</span><button type="button" class="ycb-x" id="ycb-hi-x" aria-label="Close message">×</button></div>
+<section class="ycb" id="ycb" role="dialog" aria-label="YellowCoder chat" hidden><div class="ycb-top"><span>YellowCoder</span><button type="button" class="ycb-x" id="ycb-x" aria-label="Close chat">×</button></div>
+<div class="ycb-log" id="ycb-log" role="log" tabindex="0" aria-label="Messages"></div><div class="ycb-pick" id="ycb-pick"></div></section>
+<button type="button" class="ycb-open" id="ycb-open" aria-expanded="false" aria-controls="ycb"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4.500V17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="#ffd21f"/></svg>Chat</button>
+<script>
+// Chat box. Ready-made answers only: change the words here. "links" open a page, "next" lists the buttons shown after the answer.
+(function(){
+var WA=document.querySelector('.whatsapp-float').href,PLAY=document.querySelector('.playstore-float').href;
+var T={
+start:{say:['Hi! Welcome to YellowCoder.','What are you looking for?'],next:['android','ios','web']},
+android:{ask:'Android app',say:['Our Android app is on Google Play. App and website subscriptions are separate.'],links:[['Get it on Google Play',PLAY]],next:['ios','web','wa']},
+ios:{ask:'iOS app',say:['Our iOS app is going live on 14 February. Until then, you can use the website on your iPhone.'],next:['web','android','wa']},
+web:{ask:'Website',say:['The website has 700+ Java interview questions with answers. What would you like to do?'],next:['plans','samples','signin','start']},
+plans:{ask:'See plans',say:['Here are our plans. Choose one and it opens WhatsApp, where we help you subscribe.'],links:[['Show plans','#pricing']],next:['samples','signin','wa','start']},
+samples:{ask:'Free samples',say:['Read sample questions and answers for Core Java, Spring Boot, Kafka and more.'],links:[['Show samples','#topics']],next:['plans','wa','start']},
+signin:{ask:'Member sign in',say:['Use the Google button at the top of the page. Choose the account whose email you gave when you paid.'],links:[['Go to sign in','#home']],next:['wa','start']},
+wa:{ask:'Talk to us',say:['Send us a message on WhatsApp and we will help you.'],links:[['Open WhatsApp',WA]],next:['start']}};
+var box=$('ycb'),log=$('ycb-log'),pick=$('ycb-pick'),hi=$('ycb-hi'),opener=$('ycb-open');
+function show(k,asked){
+var t=T[k],first=null;
+function put(e){log.appendChild(e);first=first||e}
+if(asked)put(el('p','me',t.ask||'Main menu'));
+t.say.forEach(function(x){put(el('p','',x))});
+(t.links||[]).forEach(function(l){var url=l[1]==='#home'&&!$('mine').hidden?'#mine':l[1],a=el('a','ycb-go',l[0]);a.href=url;if(url.charAt(0)==='#')a.onclick=function(){toggle(false)};else{a.target='_blank';a.rel='noopener noreferrer'}put(a)});
+pick.textContent='';t.next.forEach(function(n){var b=el('button','',T[n].ask||'Main menu');b.type='button';b.onclick=function(){show(n,true);pick.firstChild.focus()};pick.appendChild(b)});
+log.scrollTop=log.scrollHeight}
+function toggle(on){hi.hidden=true;box.hidden=!on;opener.setAttribute('aria-expanded',String(on));if(on){if(!log.firstChild)show('start');pick.firstChild.focus()}}
+opener.onclick=function(){toggle(box.hidden)};
+$('ycb-x').onclick=function(){toggle(false);opener.focus()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden){toggle(false);opener.focus()}});
+// The greeting appears once per visit
+var KEY='yc-chat-greeted',seen=false;try{seen=!!sessionStorage.getItem(KEY)}catch(e){}
+function greeted(){hi.hidden=true;try{sessionStorage.setItem(KEY,'1')}catch(e){}}
+$('ycb-hi-x').onclick=greeted;
+if(!seen)setTimeout(function(){if(box.hidden){hi.hidden=false;setTimeout(greeted,12000)}},2500);
+})();
 </script>
 <script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
 
