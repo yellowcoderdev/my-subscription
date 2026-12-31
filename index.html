@@ -159,6 +159,7 @@ section.hero{padding-top:0}.hero .hero-grid{padding-top:28px}
 .yc-hello{grid-template-columns:minmax(0,1fr) 200px;gap:16px;margin-bottom:22px;padding:0 14px 0 32px;border-radius:22px}.yc-hi{padding:10px 0}.yc-hello h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.8px}.yc-hello .yc-lead{font-size:16px;line-height:1.4}.yc-hello .yc-who{margin:2px 0 0;font-size:15px}.yc-who button{min-height:26px}
 @media(max-width:760px){.yc-hello{position:relative;display:block;padding:0 18px;border-radius:20px}.yc-hi{position:relative;z-index:1;padding:12px 0 6px}.yc-hello h1{font-size:25px}.yc-hello .yc-who{display:block}.yc-who button{display:block;min-height:40px}.yc-art{position:absolute;right:-34px;bottom:0;width:128px;max-width:none;margin:0}.yc-art .yc-keep{display:none}}
 .yc-soon .yc-move:disabled{background:#eceef3;border-color:#eceef3;color:#5b6478;font:inherit;font-weight:850;font-size:16px;cursor:not-allowed;transform:none;box-shadow:none}
+.yc-buy .yc-info .yc-state{margin-bottom:4px;padding:6px 16px;background:#e6e8f2;color:#2f3753}.yc-buy .yc-plans{margin-bottom:14px}.yc-buy .yc-plans .btn{min-height:44px;margin:0}.yc-buy .yc-locked{width:100%}
 .yc-load{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:18px;font-weight:700;color:var(--navy)}.yc-spin{flex:none;width:34px;height:34px;border:5px solid #ffe58a;border-top-color:var(--navy);border-radius:50%;animation:yc-spin .8s linear infinite}
 .yc-wait{pointer-events:none}.yc-wait i{display:block;border-radius:10px;background:#e9edf5;animation:yc-pulse 1.3s ease-in-out infinite alternate}.yc-wait .yc-panel{background:#dfe5f1;animation:yc-pulse 1.3s ease-in-out infinite alternate;min-height:150px}
 @keyframes yc-spin{to{transform:rotate(360deg)}}@keyframes yc-pulse{to{opacity:.5}}@media(prefers-reduced-motion:reduce){.yc-spin{animation-duration:2.5s}.yc-wait i,.yc-wait .yc-panel{animation:none}}
@@ -1031,12 +1032,13 @@ document.querySelectorAll('[data-pane]').forEach(function(x){x.hidden=x.dataset.
 function shop(){
 $('yc-box').appendChild(el('h2','yc-shop','Our products'));var g=el('div','yc-grid');
 Object.keys(OPEN).forEach(function(k){
-var c=el('div','yc-card'),n=el('div','yc-name'),u=el('ul','yc-plans');n.appendChild(el('h2','',OPEN[k].name));n.appendChild(el('span','yc-state off','Not subscribed'));c.appendChild(n);
+var c=el('div','yc-card yc-live yc-buy'),p=el('div','yc-panel'),i=el('div','yc-info'),u=el('ul','yc-plans');
+p.appendChild(art('wave'));p.appendChild(art('code'));p.appendChild(el('h2','',OPEN[k].name));if(OPEN[k].about)p.appendChild(el('p','',OPEN[k].about));c.appendChild(p);i.appendChild(el('span','yc-state off','Not subscribed'));
 document.querySelectorAll('#pricing .price-card').forEach(function(p){
 var li=el('li'),name=p.querySelector('h3').textContent,a=link('Get',p.querySelector('a').href,'btn-yellow');
 a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Get '+name);
 li.appendChild(el('span','',name));li.appendChild(el('strong','',p.querySelector('.price').firstChild.textContent.trim()));li.appendChild(a);u.appendChild(li)});
-c.appendChild(u);var b=el('button','btn yc-locked',OPEN[k].text);b.type='button';b.disabled=true;c.appendChild(b);c.appendChild(el('p','yc-lock-note','Opens after you subscribe'));g.appendChild(c)});
+i.appendChild(u);var b=el('button','btn yc-locked',OPEN[k].text);b.type='button';b.disabled=true;i.appendChild(b);i.appendChild(el('p','yc-lock-note','Opens after you subscribe'));c.appendChild(i);g.appendChild(c)});
 $('yc-box').appendChild(inactive(g))}
 function show(r){
 if(!r.ok){say('Something went wrong','We could not load your subscriptions.');return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
