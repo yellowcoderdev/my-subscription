@@ -156,6 +156,9 @@ section.hero{padding-top:0}.hero .hero-grid{padding-top:28px}
 .yc-ticks{list-style:none;margin:0 0 16px;padding:0;font-size:16px;color:#3d4660}.yc-ticks li{display:flex;align-items:center;gap:11px;padding:4px 0}.yc-ticks svg{flex:none;width:19px;height:19px}
 .yc-pic{position:absolute;right:-12px;top:6px;width:96px;height:auto}.yc-soon .yc-move{background:#fff;color:#1d1a5e;border:2px solid #1d1a5e}.yc-soon .yc-move span{margin-left:auto}
 @media(max-width:560px){.yc-pic{right:-8px;top:26px;width:58px}}
+.yc-hello{grid-template-columns:minmax(0,1fr) 200px;gap:16px;margin-bottom:22px;padding:0 14px 0 32px;border-radius:22px}.yc-hi{padding:10px 0}.yc-hello h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.8px}.yc-hello .yc-lead{font-size:16px;line-height:1.4}.yc-hello .yc-who{margin:2px 0 0;font-size:15px}.yc-who button{min-height:26px}
+@media(max-width:760px){.yc-hello{position:relative;display:block;padding:0 18px;border-radius:20px}.yc-hi{position:relative;z-index:1;padding:12px 0 6px}.yc-hello h1{font-size:25px}.yc-hello .yc-who{display:block}.yc-who button{display:block;min-height:40px}.yc-art{position:absolute;right:-34px;bottom:0;width:128px;max-width:none;margin:0}.yc-art .yc-keep{display:none}}
+.yc-soon .yc-move:disabled{background:#eceef3;border-color:#eceef3;color:#5b6478;font:inherit;font-weight:850;font-size:16px;cursor:not-allowed;transform:none;box-shadow:none}
 .yc-load{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:18px;font-weight:700;color:var(--navy)}.yc-spin{flex:none;width:34px;height:34px;border:5px solid #ffe58a;border-top-color:var(--navy);border-radius:50%;animation:yc-spin .8s linear infinite}
 .yc-wait{pointer-events:none}.yc-wait i{display:block;border-radius:10px;background:#e9edf5;animation:yc-pulse 1.3s ease-in-out infinite alternate}.yc-wait .yc-panel{background:#dfe5f1;animation:yc-pulse 1.3s ease-in-out infinite alternate;min-height:150px}
 @keyframes yc-spin{to{transform:rotate(360deg)}}@keyframes yc-pulse{to{opacity:.5}}@media(prefers-reduced-motion:reduce){.yc-spin{animation-duration:2.5s}.yc-wait i,.yc-wait .yc-panel{animation:none}}
@@ -240,7 +243,7 @@ section.hero{padding-top:0}.hero .hero-grid{padding-top:28px}
 <path d="M197 92q8 -9 16 0M239 92q8 -9 16 0" fill="none" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 107h30q-2 17 -15 17t-15 -17z" fill="#fff" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.500"/><circle cx="196" cy="107" r="6" fill="#ee9c7c" opacity=".7"/><circle cx="256" cy="107" r="6" fill="#ee9c7c" opacity=".7"/>
 <rect x="258" y="178" width="26" height="26" rx="8" fill="none" stroke="#ffc21a" stroke-width="6" transform="rotate(-4 271 191)"/>
 <path d="M96 170h132q8 0 10 8l12 60h-146l-18 -58q-2 -10 10 -10z" fill="#c9d3e8" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="156" y="191" width="24" height="24" rx="8" fill="none" stroke="#ffbf00" stroke-width="6" transform="rotate(-4 168 203)"/><path d="M70 239h300" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
-<g transform="rotate(-7 372 60)" fill="#101b3b" text-anchor="middle" font-style="italic" font-size="25" font-weight="800"><text x="368" y="48">Keep</text><text x="368" y="80">Learning!</text></g><path d="M322 97q44 -14 92 -9" fill="none" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.500"/></svg></div><div id="yc-box"></div></div></section>
+<g class="yc-keep" transform="rotate(-7 372 60)" fill="#101b3b" text-anchor="middle" font-style="italic" font-size="31" font-weight="800"><text x="366" y="44">Keep</text><text x="366" y="82">Learning!</text></g><path class="yc-keep" d="M322 103q44 -14 92 -9" fill="none" stroke="#101b3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.500"/></svg></div><div id="yc-box"></div></div></section>
 <!-- Payment codes. The amounts are inside the QR codes, so make new codes whenever a price changes. -->
 <section class="hero" id="home">
   <div class="wrap hero-grid">
@@ -979,8 +982,7 @@ var CLIENT_ID='859785558178-dnmhfdtm08e0b7etk2313cnhfcdkmrlg.apps.googleusercont
 // Button shown on a product's card while it is active
 var OPEN={BE:{name:'Backend',about:'Master Java Back\u2011End Development',text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
 // Products shown as "Inactive". To launch one, take it out of this list and add it to OPEN above.
-var INACTIVE=[{name:'Frontend',about:'Build Modern Web Applications',points:['HTML, CSS & JavaScript','React & Next.js','Modern Web Development'],
-url:'https://wa.me/919686945757?text='+encodeURIComponent("Hi YellowCoder! I'm interested in the Frontend subscription.")}];
+var INACTIVE=[{name:'Frontend',about:'Build Modern Web Applications',points:['HTML, CSS & JavaScript','React & Next.js','Modern Web Development']}];
 function $(id){return document.getElementById(id)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function link(text,url,cls){var a=el('a','btn '+cls,text);a.href=url;return a}
@@ -1018,11 +1020,11 @@ if(go){var b=link('',inAccount(go.url,email),'btn-yellow yc-move');b.appendChild
 if(!s.noEndDate&&s.daysLeft<=30)i.appendChild(link('Renew','#pricing','btn-outline'));c.appendChild(i);return c}
 // Products for someone with no active subscription. Plans and prices come from the Pricing section.
 function inactive(g){INACTIVE.forEach(function(f){
-var c=el('div','yc-card yc-live yc-soon'),p=el('div','yc-panel yc-violet'),i=el('div','yc-info'),st=el('span','yc-state off'),u=el('ul','yc-ticks'),w=el('div','yc-list'),b=link('',f.url,'yc-move');
+var c=el('div','yc-card yc-live yc-soon'),p=el('div','yc-panel yc-violet'),i=el('div','yc-info'),st=el('span','yc-state off'),u=el('ul','yc-ticks'),w=el('div','yc-list'),b=el('button','btn yc-move');b.type='button';b.disabled=true;
 p.appendChild(art('violet'));p.appendChild(art('web'));p.appendChild(el('h2','',f.name));p.appendChild(el('p','',f.about));c.appendChild(p);
 st.appendChild(art('off'));st.appendChild(document.createTextNode('Inactive'));i.appendChild(st);i.appendChild(el('p','','Subscribe to access '+f.name+' content'));
 f.points.forEach(function(t){var l=el('li');l.appendChild(art('check'));l.appendChild(el('span','',t));u.appendChild(l)});w.appendChild(u);w.appendChild(art('page'));i.appendChild(w);
-b.appendChild(el('span','','Subscribe Now'));b.appendChild(art('next'));b.target='_blank';b.rel='noopener';i.appendChild(b);c.appendChild(i);g.appendChild(c)});return g}
+b.appendChild(el('span','','Get Access'));b.appendChild(art('next'));i.appendChild(b);c.appendChild(i);g.appendChild(c)});return g}
 document.querySelectorAll('[data-pay]').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('[data-pay]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
 document.querySelectorAll('[data-pane]').forEach(function(x){x.hidden=x.dataset.pane!==b.dataset.pay})}});
