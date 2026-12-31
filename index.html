@@ -113,7 +113,7 @@ footer{padding-bottom:40px}
 .yc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px}
 .yc-name{display:flex;justify-content:space-between;align-items:center;gap:12px}.yc-name h2{margin:0;font-size:25px;letter-spacing:-.6px;color:var(--navy)}
 .yc-state{white-space:nowrap;background:#e2f8eb;color:#067b43;font-size:13px;font-weight:850;padding:5px 12px;border-radius:30px}
-.yc-left{margin:14px 0 0;font-size:20px;font-weight:850;color:var(--navy)}.yc-meta{margin:2px 0 20px;font-size:14px;color:var(--muted)}
+.yc-left{margin:14px 0 0;font-size:20px;font-weight:850;color:var(--navy)}.yc-valid{margin:10px 0 8px;padding:10px 14px;border-radius:12px;background:#fff3b8;color:var(--navy);font-size:16px}.yc-valid strong{font-size:18px;font-weight:900;white-space:nowrap}.yc-meta{margin:2px 0 20px;font-size:14px;color:var(--muted)}
 .yc-card .btn{margin-top:auto}.yc-card .btn+.btn{margin-top:10px}
 .yc-note{background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px;max-width:560px}.yc-note p{margin:0}.yc-note p+p{margin-top:8px}
 .yc-shop{margin:28px 0 14px;font-size:25px;letter-spacing:-.6px;color:var(--navy)}.yc-state.off{background:#eceef3;color:#4b5568}
@@ -812,7 +812,8 @@ function note(lines,button){var n=el('div','yc-note');lines.forEach(function(l){
 function card(s){
 var c=el('div','yc-card'),n=el('div','yc-name');n.appendChild(el('h2','',s.name));n.appendChild(el('span','yc-state','Active'));c.appendChild(n);
 c.appendChild(el('p','yc-left',s.noEndDate?'No end date':s.daysLeft===0?'Ends today':s.daysLeft+(s.daysLeft===1?' day':' days')+' left'));
-var m=[];if(s.end)m.push('Valid till '+day(s.end));if(s.months)m.push(s.months+'-month plan');if(s.paid)m.push('₹'+s.paid+' paid'+(s.paidWith.length?' with '+s.paidWith.join(', '):''));
+if(s.end){var v=el('p','yc-valid','Valid till ');v.appendChild(el('strong','',day(s.end)));c.appendChild(v)}
+var m=[];if(s.months)m.push(s.months+'-month plan');if(s.paid)m.push('₹'+s.paid+' paid'+(s.paidWith.length?' with '+s.paidWith.join(', '):''));
 c.appendChild(el('p','yc-meta',m.join(' · ')));
 var go=OPEN[s.code];if(go){var b=link(go.text,go.url,'btn-yellow');b.target='_blank';b.rel='noopener';c.appendChild(b)}
 if(!s.noEndDate&&s.daysLeft<=30)c.appendChild(link('Renew','#pricing','btn-outline'));return c}
