@@ -1,68 +1,104 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Yellowcoder subscription</title><meta name="description" content="Check your Yellowcoder subscription.">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Yellowcoder</title><meta name="description" content="Prepare for your Java backend interview with Yellowcoder.">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#FFD633">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap">
 <script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 Arial,sans-serif;color:#14213d;background:#f4f6fb}
-main{max-width:440px;margin:0 auto;padding:28px 16px}
-h1{font-size:22px;margin:0 0 2px}#who{margin:0 0 18px;color:#4a5570;overflow-wrap:anywhere}
-.card{margin:0 0 16px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #dfe4ef}
-.top{background:#0b3fa8;color:#fff;padding:20px}.top.off{background:#4a5570}
-.name{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:18px;font-weight:bold}
-.state{display:inline-block;background:#ffd21f;color:#14213d;font-weight:bold;font-size:14px;padding:3px 12px;border-radius:99px}
-.off .state{background:#fff}
-.big{font-size:28px;font-weight:bold;line-height:1.2;margin:12px 0 0}.sub{margin:4px 0 0}
-dl{margin:0;padding:6px 20px}dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #e8ecf4}dl div:first-child{border:0}
-dt{color:#4a5570}dd{margin:0;font-weight:bold;text-align:right}
-.note{padding:20px}.note p{margin:0 0 10px}.note p:last-child{margin:0}
-.btn{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:10px;font-weight:bold;text-decoration:none;background:#ffd21f;color:#14213d}
-.go{margin:4px 20px 20px}
-.link{display:block;text-align:center;margin-top:16px;color:#0b3fa8}
-#signin{margin:16px 0 0;min-height:44px}button.link{background:none;border:0;padding:0;margin:16px auto 0;font:inherit;text-decoration:underline;cursor:pointer}[hidden]{display:none!important}
-</style></head><body><main>
-<h1>My Yellowcoder subscription</h1><p id="who" role="status">Loading…</p><div id="out"></div><div id="signin"></div>
-<button class="link" id="switch" hidden>Use a different Google account</button>
-</main><script>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 Archivo,Arial,sans-serif;color:#161616;background:#fff}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #0B4FA8;outline-offset:3px}[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header,.hero{background:#FFD633}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-size:23px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+#account{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:15px;overflow-wrap:anywhere}
+#switch{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
+.hero .wrap{padding-top:44px;padding-bottom:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:44px;align-items:center}
+h1{margin:0 0 18px;font-size:clamp(42px,6vw,72px);line-height:1;font-weight:850;font-stretch:88%;letter-spacing:-.03em;text-wrap:balance}
+.lead{margin:0 0 26px;font-size:20px;line-height:1.45;max-width:30em}
+.small{margin:12px 0 0;font-size:15px;max-width:32em}#signin{min-height:44px}
+.q{background:#fff;border:2px solid #161616;border-radius:16px;overflow:hidden;min-width:0}.q div{padding:22px 24px}.q h2{margin:0 0 8px;font-size:24px;line-height:1.2}.q p{margin:0}
+pre{margin:0;padding:20px 24px;background:#161616;color:#F4F4F0;font:14px/1.65 "JetBrains Mono",monospace;overflow-x:auto}pre b{color:#FFD633;font-weight:400}
+.in .hero .wrap{display:block;padding-top:28px;padding-bottom:36px}.in h1{font-size:clamp(36px,5vw,56px);margin-bottom:8px}.in .lead{margin:0}
+section h2.t{margin:0 0 24px;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.025em}
+#mine{padding-top:48px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:#FFF3BF;border-radius:16px;padding:26px}
+.name{display:flex;justify-content:space-between;align-items:center;gap:12px}.name h3{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.state{background:#161616;color:#FFD633;font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px}
+.left{margin:14px 0 0;font-size:21px;font-weight:700}.meta{margin:2px 0 22px;color:#4A4A4A}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:#161616;color:#fff;font-weight:700;font-size:18px;text-decoration:none;margin-top:auto}
+.btn.alt{background:none;color:#161616;border:2px solid #161616;margin-top:12px}
+.note{background:#F3F3EF;border-radius:16px;padding:26px;max-width:560px}.note p{margin:0 0 12px}.note .btn{margin-top:18px}
+#topics{padding-top:64px;padding-bottom:72px}.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
+.topics div{border-top:3px solid #161616;padding:16px 0 28px}.topics h3{margin:0 0 4px;font-size:22px;font-weight:800}.topics p{margin:0;color:#4A4A4A}
+footer{background:#161616;color:#fff}footer .wrap{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer strong{display:block;font-size:26px;line-height:1.2;margin-bottom:14px}footer .btn{background:#FFD633;color:#161616;display:inline-flex}
+footer nav{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600}footer nav a{display:flex;align-items:center;min-height:44px}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="./"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#161616"/><path d="M13 10l-6 7 6 7M21 10l6 7-6 7" fill="none" stroke="#FFD633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Yellowcoder</a>
+<div id="account" hidden><span id="email"></span><button id="switch">Switch account</button></div></div></header>
+<main>
+<div class="hero"><div class="wrap"><div><h1 id="title">Crack your Java backend interview</h1>
+<p class="lead" id="lead">Questions with answers, code and real scenarios, from your first job to senior backend roles.</p>
+<div id="door"><div id="signin"></div><p class="small">Already a member? Sign in with the Google account whose email you gave when you paid. We only use your email address to find your subscriptions.</p></div></div>
+<div class="q" id="sample"><div><h2>What is encapsulation in OOP?</h2><p>Wrapping data and the code that uses it into one unit, with controlled access to protect the data.</p></div>
+<pre><b>public class</b> Car {
+  <b>private int</b> year;
+
+  <b>public void</b> setYear(<b>int</b> year) {
+    <b>if</b> (year &gt;= 1900) {
+      <b>this</b>.year = year;
+    }
+  }
+}</pre></div></div></div>
+<section id="mine" class="wrap" aria-live="polite" hidden></section>
+<section id="topics" class="wrap"><h2 class="t">What you will prepare</h2><div class="topics">
+<div><h3>Java</h3><p>OOPS, Core Java, Strings, Collections, Java 8 to 21, Streams, Multithreading, JVM</p></div>
+<div><h3>Spring and web</h3><p>Spring Framework, Spring Boot, Spring Security, REST APIs, JWT</p></div>
+<div><h3>Database</h3><p>SQL, SQL coding, Hibernate</p></div>
+<div><h3>Microservices and cloud</h3><p>Microservices, Kafka, Docker, Kubernetes, AWS</p></div>
+<div><h3>Coding and scenarios</h3><p>Java coding, Streams coding, output questions, real project scenarios</p></div>
+<div><h3>HR and projects</h3><p>HR, hiring manager and behavioral rounds, project questions</p></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>Practise on your phone too</strong><a class="btn" href="https://play.google.com/store/apps/details?id=com.yellowcoder.javaprep">Get the Android app</a></div>
+<nav aria-label="Yellowcoder links"><a href="https://www.yellowcoder.in">Website</a><a href="https://www.youtube.com/@backend.interview.preparation">YouTube</a></nav></div></footer>
+<script>
 // Neither of these is secret. The lookup answers only when Google confirms who is asking.
 var LOOKUP='https://script.google.com/macros/s/AKfycbxU4yorLTmt_YWuMigot2L9sUkjXWx0pVfIJCThD95XiyULOlFnWROMkYlxlWc9FFTl/exec';
 var CLIENT_ID='859785558178-dnmhfdtm08e0b7etk2313cnhfcdkmrlg.apps.googleusercontent.com';
 // Button shown on a product's card while it is active
 var OPEN={BE:{text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
+var SITE='https://www.yellowcoder.in',HOME={};
+function $(id){return document.getElementById(id)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function link(text,url,cls){var a=el('a','btn'+(cls||''),text);a.href=url;return a}
 function day(iso){var p=iso.split('-');return Number(p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+p[0]}
-function days(n){return n+(n===1?' day':' days')}
-function renew(t){var a=el('a','btn',t);a.href='https://www.yellowcoder.in';return a}
-function say(who,lines,extra){document.getElementById('who').textContent=who;var out=document.getElementById('out');out.textContent='';
-var c=el('div','card'),n=el('div','note');lines.forEach(function(l){n.appendChild(el('p','',l))});c.appendChild(n);out.appendChild(c);if(extra)out.appendChild(extra)}
-function show(r){
-if(!r.ok)return say('We could not check your subscription',[r.error==='signin'?'Your sign-in has expired. Please sign in again.':'Something went wrong on our side. Please try again in a few minutes.']);
-var list=r.subscriptions,who='Signed in as '+r.email;
-if(!list.length)return say(who,['No subscription found for this account.','If you paid using a different email, use that Google account instead.'],renew('See Yellowcoder plans'));
-document.getElementById('who').textContent=who;
-var out=document.getElementById('out');out.textContent='';
-list.slice().sort(function(a,b){return b.active-a.active}).forEach(function(s){out.appendChild(card(s))});
-if(list.some(function(s){return !s.noEndDate&&(!s.active||s.daysLeft<=30)}))out.appendChild(renew('Renew on yellowcoder.in'))}
+function view(signedIn,title,lead){document.body.className=signedIn?'in':'';$('door').hidden=$('sample').hidden=signedIn;$('account').hidden=$('mine').hidden=!signedIn;$('title').textContent=title;$('lead').textContent=lead}
+function home(){view(false,HOME.title,HOME.lead);$('mine').textContent='';window.scrollTo(0,0)}
+function note(lines,button){var n=el('div','note');lines.forEach(function(l){n.appendChild(el('p','',l))});if(button)n.appendChild(button);$('mine').appendChild(n)}
 function card(s){
-var c=el('div','card'),t=el('div','top'+(s.active?'':' off')),n=el('div','name');
-n.appendChild(el('span','',s.name));n.appendChild(el('span','state',s.active?'Active':'Ended'));t.appendChild(n);
-t.appendChild(el('p','big',s.noEndDate?'No end date':!s.end?'Access ended':s.active?(s.daysLeft===0?'Ends today':days(s.daysLeft)+' left'):'Ended '+day(s.end)));
-if(s.active&&s.end)t.appendChild(el('p','sub','Valid till '+day(s.end)));
-c.appendChild(t);var d=el('dl');
-[['Started',s.start&&day(s.start)],['Plan',s.months&&s.months+(s.months===1?' month':' months')],['Amount paid',s.paid!=null&&'₹'+s.paid+(s.paidWith.length?' (with '+s.paidWith.join(', ')+')':'')]].forEach(function(p){
-if(!p[1])return;var w=el('div');w.appendChild(el('dt','',p[0]));w.appendChild(el('dd','',p[1]));d.appendChild(w)});
-if(d.children.length)c.appendChild(d);
-var go=s.active&&OPEN[s.code];if(go){var b=el('a','btn go',go.text);b.href=go.url;b.target='_blank';b.rel='noopener';c.appendChild(b)}
-return c}
-function fail(){show({ok:false})}
-function ready(on){document.getElementById('signin').hidden=!on;document.getElementById('switch').hidden=on}
+var c=el('div','card'),n=el('div','name');n.appendChild(el('h3','',s.name));n.appendChild(el('span','state','Active'));c.appendChild(n);
+c.appendChild(el('p','left',s.noEndDate?'No end date':s.daysLeft===0?'Ends today':s.daysLeft+(s.daysLeft===1?' day':' days')+' left'));
+var m=[];if(s.end)m.push('Valid till '+day(s.end));if(s.months)m.push(s.months+(s.months===1?' month':' months')+' plan');if(s.paid)m.push('₹'+s.paid+' paid'+(s.paidWith.length?' with '+s.paidWith.join(', '):''));
+c.appendChild(el('p','meta',m.join(' · ')));
+var go=OPEN[s.code];if(go){var b=link(go.text,go.url);b.target='_blank';b.rel='noopener';c.appendChild(b)}
+if(!s.noEndDate&&s.daysLeft<=30)c.appendChild(link('Renew',SITE,' alt'));return c}
+function show(r){
+var box=$('mine');box.textContent='';
+if(!r.ok){view(true,'Something went wrong','We could not load your subscriptions.');$('email').textContent='';return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
+$('email').textContent=r.email;
+var on=r.subscriptions.filter(function(s){return s.active}),off=r.subscriptions.filter(function(s){return !s.active&&s.end});
+if(on.length){view(true,'Welcome back','Pick up where you left off.');box.appendChild(el('h2','t',on.length===1?'Your active subscription':'Your active subscriptions'));
+var g=el('div','grid');on.forEach(function(s){g.appendChild(card(s))});return box.appendChild(g)}
+if(off.length){view(true,'Welcome back','You have no active subscription right now.');return note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}),link('Renew on yellowcoder.in',SITE))}
+view(true,'Welcome to Yellowcoder','We could not find a subscription for this account.');note(['If you paid using a different email, choose Switch account and use that one.'],link('See Yellowcoder plans',SITE))}
 function start(){
 google.accounts.id.initialize({client_id:CLIENT_ID,callback:signedIn,auto_select:false,ux_mode:'popup'});
-google.accounts.id.renderButton(document.getElementById('signin'),{theme:'filled_blue',size:'large',text:'signin_with',width:300});
-welcome()}
-function welcome(){say('Sign in to see your plan and end date.',['Use the Google account whose email you gave when you paid.','We only use your email address to find your subscription.']);ready(true)}
+google.accounts.id.renderButton($('signin'),{theme:'filled_black',size:'large',text:'signin_with',width:280})}
 function signedIn(r){
-document.getElementById('out').textContent='';document.getElementById('who').textContent='Checking your subscription…';document.getElementById('signin').hidden=true;
-fetch(LOOKUP,{method:'POST',body:r.credential,credentials:'omit'}).then(function(x){return x.json()}).then(show).catch(fail).then(function(){ready(false)})}
-document.getElementById('switch').onclick=function(){google.accounts.id.disableAutoSelect();welcome()};
-setTimeout(function(){if(!window.google||!google.accounts)say('Google sign-in did not load',['Please check your connection, turn off any ad blocker for this page, and reload.'])},8000);
+view(true,'Welcome back','Loading your subscriptions…');$('mine').textContent='';$('email').textContent='';
+fetch(LOOKUP,{method:'POST',body:r.credential,credentials:'omit'}).then(function(x){return x.json()}).then(show).catch(function(){show({ok:false})})}
+HOME.title=$('title').textContent;HOME.lead=$('lead').textContent;
+$('switch').onclick=function(){google.accounts.id.disableAutoSelect();home()};
+setTimeout(function(){if(!window.google||!google.accounts)$('signin').textContent='Google sign-in did not load. Check your connection, turn off any ad blocker for this page, and reload.'},8000);
 </script></body></html>
