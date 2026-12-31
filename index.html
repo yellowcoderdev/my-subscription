@@ -845,13 +845,15 @@ function day(iso){var p=iso.split('-');return Number(p[2])+' '+['Jan','Feb','Mar
 function member(on){$('signin').hidden=$('signin-top').hidden=$('hint').hidden=on;$('mine').hidden=$('mine-link').hidden=$('pay').hidden=!on}
 function say(title,lead,email){member(true);$('yc-title').textContent=title;$('yc-lead').textContent=lead;$('yc-email').textContent=email||'';$('yc-box').textContent=''}
 function note(lines,button){var n=el('div','yc-note');lines.forEach(function(l){n.appendChild(el('p','',l))});if(button)n.appendChild(button);$('yc-box').appendChild(n)}
-function card(s){
+// Opens a Google page in the account that signed in here, even when the browser has several accounts
+function inAccount(url,email){return email?'https://accounts.google.com/AccountChooser?Email='+encodeURIComponent(email)+'&continue='+encodeURIComponent(url):url}
+function card(s,email){
 var c=el('div','yc-card'),n=el('div','yc-name');n.appendChild(el('h2','',s.name));n.appendChild(el('span','yc-state','Active'));c.appendChild(n);
 if(s.noEndDate)c.appendChild(el('p','yc-left','No end date'));
 if(s.end){var v=el('p','yc-valid','Valid till ');v.appendChild(el('strong','',day(s.end)));c.appendChild(v)}
 var m=[];if(s.months)m.push(s.months+'-month plan');if(s.paid)m.push('₹'+s.paid+' paid'+(s.paidWith.length?' with '+s.paidWith.join(', '):''));
 c.appendChild(el('p','yc-meta',m.join(' · ')));
-var go=OPEN[s.code];if(go){var b=link(go.text,go.url,'btn-yellow');b.target='_blank';b.rel='noopener';c.appendChild(b)}
+var go=OPEN[s.code];if(go){var b=link(go.text,inAccount(go.url,email),'btn-yellow');b.target='_blank';b.rel='noopener';c.appendChild(b)}
 if(!s.noEndDate&&s.daysLeft<=30)c.appendChild(link('Renew','#pricing','btn-outline'));return c}
 // Products for someone with no active subscription. Plans and prices come from the Pricing section.
 function inactive(g){INACTIVE.forEach(function(p){
@@ -874,7 +876,7 @@ $('yc-box').appendChild(inactive(g))}
 function show(r){
 if(!r.ok){say('Something went wrong','We could not load your subscriptions.');return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
 var on=r.subscriptions.filter(function(s){return s.active}),off=r.subscriptions.filter(function(s){return !s.active&&s.end});
-if(on.length){say('Welcome back',on.length===1?'Your active subscription':'Your active subscriptions',r.email);var g=el('div','yc-grid');on.forEach(function(s){g.appendChild(card(s))});return $('yc-box').appendChild(inactive(g))}
+if(on.length){say('Welcome back',on.length===1?'Your active subscription':'Your active subscriptions',r.email);var g=el('div','yc-grid');on.forEach(function(s){g.appendChild(card(s,r.email))});return $('yc-box').appendChild(inactive(g))}
 if(off.length){say('Welcome back','You have no active subscription right now.',r.email);note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}));return shop()}
 say('Welcome to YellowCoder','We could not find a subscription for this account.',r.email);note(['If you paid using a different email, choose Switch account and use that one.']);shop()}
 function start(){
