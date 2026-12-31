@@ -3,110 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
 <meta name="description" content="System Design interview question with answer: you used Redis for caching, why not Memcached, and which Redis data structures did you use?">
 <title>You used Redis for caching. Why not Memcached? | YellowCoder</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Quattrocento&family=Lora&display=swap">
 <style>
-:root{--navy:#101b3b;--yellow:#ffd21f;--text:#2b3550}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:#fff;font-size:18px;line-height:1.65}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}
-a:focus-visible{outline:3px solid #ffbf00;outline-offset:4px;border-radius:6px}
-.wide{width:min(1180px,calc(100% - 40px));margin:auto}
-.read{width:min(760px,calc(100% - 40px));margin:auto}
-header .wide{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:27px;line-height:1.55;letter-spacing:-1.2px;color:var(--navy);text-decoration:none}
-.brand small{display:block;font-size:10px;letter-spacing:.1px;color:#5c6475;font-weight:700;margin-top:-5px}
-.mark{flex:none;width:38px;height:38px;border:5px solid #ffbf00;border-radius:11px;display:grid;place-items:center;transform:rotate(-4deg)}
-.mark:before{content:"";width:12px;height:12px;background:var(--navy);border-radius:3px;box-shadow:9px 8px 0 #ffbf00}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--yellow);color:#111827;font-size:16px;line-height:1.3;font-weight:850;text-decoration:none}
-.btn:hover{box-shadow:0 8px 20px #15234a26}
-.top{background:#e4ecfd;padding:28px 0 52px}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:var(--navy);text-underline-offset:4px}
-.top .read>.kind{margin:14px 0 8px;font-size:16px;font-weight:700;color:#3d4a6b}
-h1{margin:0;font-size:clamp(29px,4.6vw,44px);line-height:1.16;letter-spacing:-.025em;font-weight:850;color:var(--navy);text-wrap:balance}
-.top .read>.also{margin:16px 0 0;font-size:20px;line-height:1.5;color:var(--navy)}
-h2{margin:52px 0 14px;font-size:27px;line-height:1.25;letter-spacing:-.015em;color:var(--navy)}
-main .read>p{margin:0 0 18px}
-ul{margin:0 0 18px;padding-left:24px}li{margin:4px 0}li::marker{color:#1b64be}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
-pre{margin:0 0 18px;padding:16px 18px;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-p code{padding:2px 6px;border-radius:6px;background:#eef2fb;color:var(--navy);overflow-wrap:anywhere}
-.pic{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
-.sum{margin-top:52px;padding:30px 32px 14px;border-radius:22px;background:#fff3c4;color:var(--navy)}
-.sum h2{margin-top:0}.sum p{margin:0 0 18px}
-.more{margin-top:64px;padding:48px 0;text-align:center;border-top:1px solid #e7eaf0}
-.more h2{margin:0 0 8px;font-size:clamp(27px,4vw,38px)}
-.more p{margin:0 0 24px}
-footer{background:#161616;color:#d2d2cd;padding:28px 0;font-size:14px}
-footer .wide{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-@media(max-width:650px){body{font-size:17px}.wide,.read{width:calc(100% - 32px)}.brand{font-size:22px}.mark{width:32px;height:32px;border-width:4px}header .wide{min-height:68px}header .btn{padding:10px 14px;font-size:14px;min-height:44px}.top{padding:14px 0 36px}h2{margin-top:42px;font-size:24px}.sum{padding:24px 20px 8px}pre{font-size:15px}}
+.bar{width:min(1240px,calc(100% - 24px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:23px;font-weight:900;letter-spacing:-.8px;color:#101b3b;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:14px;background:#ffd21f;color:#111827;font-size:15px;font-weight:800;text-decoration:none}
+main{width:min(1240px,calc(100% - 24px));margin:0 auto 56px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#101b3b}
+h1{max-width:900px;margin:10px 0 30px;font-size:clamp(21px,4.4vw,27px);line-height:1.4;font-weight:800}
+h1 span{background:#ffe08a;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:n}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr);gap:22px}}
+.s{container-type:inline-size;position:relative;counter-increment:n;border:1px solid #dcdcdc;background:radial-gradient(circle at 50% 38%,#fff 0 48%,#f1f1f1 78%,#dedede 100%)}
+.in{display:flex;flex-direction:column;min-height:125cqw;padding-bottom:2cqw;font-family:Quattrocento,Georgia,serif;font-size:5.1cqw;line-height:1.17}
+.s h2{margin:0;padding:2.5cqw 2cqw 1.7cqw;background:radial-gradient(ellipse at 50% 60%,#0a8be0,#0350ad 85%);color:#fff;text-align:center;font:700 5.3cqw/1.1 "League Spartan",Inter,sans-serif}
+.tag{display:flex;justify-content:space-between;gap:2cqw;margin:0;padding:1cqw 1.5cqw 0;font:3cqw/1.4 Lora,Georgia,serif}.tag.c{justify-content:center}
+.s ul{margin:var(--t,12cqw) 0 0;padding:0 2.5cqw 0 9.2cqw}
+.s li{margin:0 0 5.9cqw}.s li::marker{font-size:.95em}
+.s ul ul{margin:0;padding:0 0 0 9.5cqw;list-style:circle}.s ul ul li{margin:0}
+.s em{font-style:normal;color:#d7322f;overflow-wrap:anywhere}
+.s svg{display:block;width:100%;margin-top:20cqw}
+.s:after{content:counter(n) " / 11";position:absolute;right:10px;bottom:7px;font-size:13px;color:#555}
+.sm .in{font-size:4.62cqw}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;background:#fff3c4;text-align:center}
+.end p{margin:0 0 20px;font-size:22px;line-height:1.35;font-weight:700;color:#101b3b}
 </style>
 </head>
 <body>
-<header><div class="wide"><a class="brand" href="./" aria-label="YellowCoder home"><span class="mark"></span><span>YellowCoder<small>Learn. Practice. Get Hired.</small></span></a><a class="btn" href="./#pricing">View plans</a></div></header>
+<div class="bar"><a class="brand" href="./">YellowCoder</a><a class="btn" href="./#pricing">View plans</a></div>
 <main>
-<div class="top"><div class="read">
 <a class="back" href="./#topics">← All sample questions</a>
-<p class="kind">System Design · Question 700</p>
-<h1>You used Redis for caching. Why not Memcached?</h1>
-<p class="also">What Redis data structures did you use and why were they optimal?</p>
-</div></div>
-<div class="read">
-<h2>Answer</h2>
-<p>We chose <strong>Redis</strong> over <strong>Memcached</strong> because Redis provides a rich set of data structures, while Memcached is essentially a simple, in-memory key-value store.</p>
-<p>Our use cases involved more than just basic GET/SET caching — we needed support for data types like Hashes, Lists, and Sorted Sets.</p>
-<p>Memcached can handle simple read and write operations very fast because it uses multiple threads. But Redis, even though it runs on a single thread, was fast enough for our needs.</p>
-<p>Plus, Redis offered useful data structures, and we used its persistence to quickly reload data after restarts and replication to keep the cache highly available.</p>
+<h1><span>Q700. You used Redis for caching. Why not Memcached? What Redis data structures did you use and why were they optimal?</span></h1>
 
-<h2>Key Redis data structures</h2>
-<p>The key Redis data structures we used were:</p>
-<ul><li>Hashes</li><li>Sorted Sets (ZSETs)</li><li>Sets</li></ul>
+<div class="grid">
+<section class="s"><div class="in"><h2>Question</h2><p class="tag c"><u>https://yellowcoder.in/</u></p>
+<ul style="--t:18cqw"><li>You used Redis for caching. Why not Memcached ?</li><li>What Redis data structures did you use and why were they optimal ?</li></ul></div></section>
 
-<h2>1. Hashes</h2>
-<p>We used <strong>Hashes</strong> to store user profiles and product details. In Memcached, we would need to save the entire object as one JSON string, but in Redis we could store it as a hash.</p>
-<p>For example, instead of saving a whole user object, we stored each field separately — like:</p>
-<pre><code>HSET user:123 name "Alice" age 25 city "Delhi"</code></pre>
-<p>This allowed us to update or read just one field, such as <code>HGET user:123 name</code>, without fetching and decoding the entire object. It made our system faster and reduced network and CPU usage.</p>
+<section class="s"><div class="in"><h2>Answer</h2><p class="tag"><span>Get Access, whatsapp – 9686945757</span><u>https://yellowcoder.in/</u></p>
+<ul style="--t:14cqw"><li>We chose <em>Redis</em> over <em>Memcached</em> because Redis provides a rich set of data structures, while Memcached is essentially a simple, in-memory key-value store.</li><li>Our use cases involved more than just basic GET/SET caching — we needed support for data types like Hashes, Lists, and Sorted Sets.</li></ul></div></section>
 
-<h2>2. Sorted Sets (ZSETs)</h2>
-<p>We used <strong>Sorted Sets (ZSETs)</strong> in Redis to create a real-time leaderboard that showed the most active users. This feature turned out to be one of the best parts of Redis for us. A Sorted Set lets you store unique items (like user IDs) along with a score, and it automatically keeps everything sorted by that score.</p>
-<p>For example, whenever a user earned points for an action, we ran a command like this to add or update their score:</p>
-<pre><code>ZADD leaderboard 100 user:123</code></pre>
-<p>To show the top users, we could simply run this, which instantly gave us the top 10 users and their scores:</p>
-<pre><code>ZREVRANGE leaderboard 0 9 WITHSCORES</code></pre>
-<p>The great thing about this was that Redis handled all the sorting for us, and every update or lookup happened very fast — no need for extra logic in our application. Since these operations are atomic, we never had to worry about data being out of sync. Overall, Sorted Sets made it easy to build a smooth, real-time leaderboard without complex code or database queries.</p>
+<section class="s"><div class="in">
+<ul style="--t:23cqw"><li>Memcached can handle simple read and write operations very fast because it uses multiple threads. But Redis, even though it runs on a single thread, was fast enough for our needs.</li><li>Plus, Redis offered useful data structures, and we used its persistence to quickly reload data after restarts and replication to keep the cache highly available.</li></ul></div></section>
 
-<h2>3. Sets</h2>
-<p>We used <strong>Sets</strong> in Redis to keep track of unique daily active users. A Set in Redis automatically stores only unique values, which made it perfect for this purpose.</p>
-<p>Whenever a user performed their first action of the day, we added their user ID to a Set named something like <code>active_users:2025-09-13</code> using the command:</p>
-<pre><code>SADD active_users:2025-09-13 user:123</code></pre>
-<p>Redis automatically ignores duplicates, so even if the same user did more actions later that day, their ID would only be stored once.</p>
-<p>We could quickly check if a user was already active, and find out how many unique users were active that day, using:</p>
-<pre><code>SISMEMBER active_users:2025-09-13 user:123
-SCARD active_users:2025-09-13</code></pre>
-<p>This approach was very fast, used little memory, and made it super easy to calculate daily active users without complex queries or extra processing in the application.</p>
+<section class="s"><div class="in"><h2>Key Redis data structures</h2>
+<ul style="--t:24cqw"><li>The key Redis data structures we used were:<ul><li>Hashes</li><li>Sorted Sets (ZSETs)</li><li>Sets</li></ul></li></ul></div></section>
 
-<h2>How it fits together</h2>
-<svg class="pic" viewBox="0 0 360 412" role="img" aria-label="The client calls the application tier. The application tier uses a Redis cache, a database and a message queue. Redis holds strings for API response cache, hashes for user sessions, lists for job queues, sets for unique users and sorted sets for leaderboards." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
-<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101b3b"/></marker></defs>
-<g fill="none" stroke="#101b3b" stroke-width="2"><path d="M60 206V238" marker-end="url(#a)"/><path d="M180 122V152" marker-end="url(#a)"/><path d="M130 122L70 152" marker-end="url(#a)"/><path d="M230 122L290 152" marker-end="url(#a)"/><path d="M180 44V68" marker-end="url(#a)"/></g>
-<rect x="115" y="6" width="130" height="38" rx="10" fill="#fff3c4"/><text x="180" y="30" text-anchor="middle">Client / User</text>
-<rect x="80" y="72" width="200" height="50" rx="10" fill="#ffd21f"/><text x="180" y="93" text-anchor="middle">Application tier</text><text x="180" y="112" text-anchor="middle" font-size="13" font-weight="500">API / Backend service</text>
-<rect x="6" y="156" width="108" height="50" rx="10" fill="#fcd9cd"/><text x="60" y="186" text-anchor="middle">Redis cache</text>
-<rect x="126" y="156" width="108" height="50" rx="10" fill="#dff3e8"/><text x="180" y="177" text-anchor="middle">Database</text><text x="180" y="195" text-anchor="middle" font-size="13" font-weight="500">SQL / NoSQL</text>
-<rect x="246" y="156" width="108" height="50" rx="10" fill="#e4ecfd"/><text x="300" y="177" text-anchor="middle">Message</text><text x="300" y="195" text-anchor="middle">queue</text>
-<rect x="6" y="242" width="348" height="164" rx="12" fill="#fdeee7"/><text x="22" y="268">Redis data structures</text>
-<g font-size="14"><text x="22" y="294">Strings</text><text x="22" y="317">Hashes</text><text x="22" y="340">Lists</text><text x="22" y="363">Sets</text><text x="22" y="386">ZSETs</text></g>
-<g font-weight="500"><text x="100" y="294">API response cache</text><text x="100" y="317">User sessions</text><text x="100" y="340">Job queues</text><text x="100" y="363">Unique users</text><text x="100" y="386">Leaderboards</text></g>
-</svg>
+<section class="s"><div class="in"><h2>1. Hashes</h2>
+<ul style="--t:6cqw"><li>We used <em>Hashes</em> to store user profiles and product details. In Memcached, we would need to save the entire object as one JSON string, but in Redis we could store it as a hash.</li><li>For example, instead of saving a whole user object, we stored each field separately — like <em>HSET user:123 name "Alice" age 25 city "Delhi"</em>.</li><li>This allowed us to update or read just one field, such as <em>HGET user:123 name</em>, without fetching and decoding the entire object. It made our system faster and reduced network and CPU usage.</li></ul></div></section>
 
-<div class="sum"><h2>Summary</h2>
-<p>We chose <strong>Redis</strong> over <strong>Memcached</strong> because it offers many useful data types and extra features that fit our needs better. For example, we used <strong>Hashes</strong> to store user profiles, <strong>Lists</strong> to manage background task queues, and <strong>Sorted Sets</strong> to build real-time leaderboards.</p>
-<p>Redis also supports <strong>persistence</strong>, which helps reload data quickly after restarts, and <strong>replication</strong>, which keeps the cache available even if one server goes down. Overall, Redis gave us more flexibility, reliability, and performance compared to the simple key-value caching of Memcached.</p></div>
+<section class="s sm"><div class="in"><h2>2. Sorted Sets (ZSETs)</h2>
+<ul style="--t:6cqw"><li>We used <em>Sorted Sets (ZSETs)</em> in Redis to create a real-time leaderboard that showed the most active users. This feature turned out to be one of the best parts of Redis for us. A Sorted Set lets you store unique items (like user IDs) along with a score, and it automatically keeps everything sorted by that score.</li><li>For example, whenever a user earned points for an action, we ran a command like <em>ZADD leaderboard 100 user:123</em> to add or update their score. To show the top users, we could simply run <em>ZREVRANGE leaderboard 0 9 WITHSCORES</em>, which instantly gave us the top 10 users and their scores.</li></ul></div></section>
+
+<section class="s"><div class="in">
+<ul style="--t:13cqw"><li>The great thing about this was that Redis handled all the sorting for us, and every update or lookup happened very fast — no need for extra logic in our application. Since these operations are atomic, we never had to worry about data being out of sync. Overall, Sorted Sets made it easy to build a smooth, real-time leaderboard without complex code or database queries.</li></ul></div></section>
+
+<section class="s"><div class="in"><h2>3. Sets</h2>
+<ul style="--t:10cqw"><li>We used Sets in Redis to keep track of unique daily active users. A Set in Redis automatically stores only unique values, which made it perfect for this purpose.</li><li>Whenever a user performed their first action of the day, we added their user ID to a Set named something like <em>active_users:2025-09-13</em> using the command <em>SADD active_users:2025-09-13 user:123</em>. Redis automatically ignores duplicates, so even if the same user did more actions later that day, their ID would only be stored once.</li></ul></div></section>
+
+<section class="s"><div class="in">
+<ul style="--t:20cqw"><li>We could quickly check if a user was already active using <em>SISMEMBER active_users:2025-09-13 user:123</em>, and find out how many unique users were active that day using <em>SCARD active_users:2025-09-13</em>.</li><li>This approach was very fast, used little memory, and made it super easy to calculate daily active users without complex queries or extra processing in the application.</li></ul></div></section>
+
+<section class="s"><div class="in">
+<svg viewBox="0 0 1080 800" role="img" aria-label="Client calls the application tier, which uses a Redis cache, a database and a message queue. Redis holds strings for API response cache, hashes for user sessions, lists for job queues, sets for unique users and ZSets for leaderboards." font-family="Inter,system-ui,Arial,sans-serif" font-size="32" text-anchor="middle" fill="#222">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<g fill="#f1f1f1" stroke="#222" stroke-width="3"><rect x="410" y="10" width="260" height="62" rx="12"/><rect x="360" y="136" width="360" height="100" rx="12"/><rect x="40" y="336" width="250" height="76" rx="12"/><rect x="425" y="324" width="230" height="100" rx="12"/><rect x="770" y="336" width="280" height="76" rx="12"/><rect x="30" y="510" width="530" height="276" rx="12" fill="#e6f6ff"/></g>
+<g stroke="#222" stroke-width="3" marker-end="url(#a)"><path d="M540 76V130" marker-end="url(#a)"/><path d="M540 240V318" marker-end="url(#a)"/><path d="M430 240L190 330" marker-end="url(#a)"/><path d="M650 240L890 330" marker-end="url(#a)"/><path d="M165 416V504" marker-end="url(#a)"/></g>
+<text x="540" y="52">Client / User</text><text x="540" y="178">Application Tier</text><text x="540" y="218" font-size="28">(API / Backend Service)</text><text x="165" y="385">Redis Cache</text><text x="540" y="366">Database</text><text x="540" y="404" font-size="28">(SQL / NoSQL)</text><text x="910" y="385">Message Queue</text>
+<g text-anchor="start"><text x="56" y="558" font-weight="700">Redis Data Structures:</text><text x="56" y="602">- Strings: API Response Cache</text><text x="56" y="644">- Hashes: User Sessions</text><text x="56" y="686">- Lists: Job Queues</text><text x="56" y="728">- Sets: Unique Users</text><text x="56" y="768">- ZSets: Leaderboards</text></g>
+</svg></div></section>
+
+<section class="s sm"><div class="in"><h2>Summary</h2><p class="tag"><span>Get Access, whatsapp – 9686945757</span><u>https://yellowcoder.in/</u></p>
+<ul style="--t:7cqw"><li>We chose <em>Redis</em> over <em>Memcached</em> because it offers many useful data types and extra features that fit our needs better. For example, we used <em>Hashes</em> to store user profiles, <em>Lists</em> to manage background task queues, and <em>Sorted Sets</em> to build real-time leaderboards.</li><li>Redis also supports <em>persistence</em>, which helps reload data quickly after restarts, and <em>replication</em>, which keeps the cache available even if one server goes down. Overall, Redis gave us more flexibility, reliability, and performance compared to the simple key-value caching of Memcached.</li></ul></div></section>
+
+<div class="end"><p>Get 700+ Java interview questions with answers explained.</p><a class="btn" href="./#pricing">View plans →</a></div>
 </div>
-<div class="more"><div class="read"><h2>Want more answers like this?</h2><p>Get 700+ Java interview questions with answers explained.</p><a class="btn" href="./#pricing">View plans →</a></div></div>
 </main>
-<footer><div class="wide"><span>© YellowCoder.in · Java Interview Preparation</span><a href="./#topics">All sample questions</a></div></footer>
 </body>
 </html>
