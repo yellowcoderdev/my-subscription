@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Microservices interview question with answer: Two microservices depend on each other and one is completely down. How do you hide the downtime from users?">
+<title>Two microservices depend on each other and one is completely down. How do you hide the downtime from users? | YellowCoder</title>
+<style>
+:root{--navy:#101b3b;--yellow:#ffd21f;--text:#2b3550}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:#fff;font-size:18px;line-height:1.65}
+a{color:inherit}
+a:focus-visible{outline:3px solid #ffbf00;outline-offset:4px;border-radius:6px}
+.wide{width:min(1180px,calc(100% - 40px));margin:auto}
+.read{width:min(760px,calc(100% - 40px));margin:auto}
+header .wide{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:27px;line-height:1.55;letter-spacing:-1.2px;color:var(--navy);text-decoration:none}
+.brand small{display:block;font-size:10px;letter-spacing:.1px;color:#5c6475;font-weight:700;margin-top:-5px}
+.mark{flex:none;width:38px;height:38px;border:5px solid #ffbf00;border-radius:11px;display:grid;place-items:center;transform:rotate(-4deg)}
+.mark:before{content:"";width:12px;height:12px;background:var(--navy);border-radius:3px;box-shadow:9px 8px 0 #ffbf00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--yellow);color:#111827;font-size:16px;line-height:1.3;font-weight:850;text-decoration:none}
+.btn:hover{box-shadow:0 8px 20px #15234a26}
+.top{background:#e4ecfd;padding:28px 0 52px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:var(--navy);text-underline-offset:4px}
+.top .read>.kind{margin:14px 0 8px;font-size:16px;font-weight:700;color:#3d4a6b}
+h1{margin:0;font-size:clamp(29px,4.6vw,44px);line-height:1.16;letter-spacing:-.025em;font-weight:850;color:var(--navy);text-wrap:balance}
+.top .read>.also{margin:16px 0 0;font-size:20px;line-height:1.5;color:var(--navy)}
+h2{margin:52px 0 14px;font-size:27px;line-height:1.25;letter-spacing:-.015em;color:var(--navy)}
+main .read>p{margin:0 0 18px}
+ul{margin:0 0 18px;padding-left:24px}li{margin:4px 0}li::marker{color:#1b64be}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+pre{margin:0 0 18px;padding:16px 18px;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+p code{padding:2px 6px;border-radius:6px;background:#eef2fb;color:var(--navy);overflow-wrap:anywhere}
+.pic{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.sum{margin-top:52px;padding:30px 32px 14px;border-radius:22px;background:#fff3c4;color:var(--navy)}
+.sum h2{margin-top:0}.sum p{margin:0 0 18px}
+.more{margin-top:64px;padding:48px 0;text-align:center;border-top:1px solid #e7eaf0}
+.more h2{margin:0 0 8px;font-size:clamp(27px,4vw,38px)}
+.more p{margin:0 0 24px}
+footer{background:#161616;color:#d2d2cd;padding:28px 0;font-size:14px}
+footer .wide{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+@media(max-width:650px){body{font-size:17px}.wide,.read{width:calc(100% - 32px)}.brand{font-size:22px}.mark{width:32px;height:32px;border-width:4px}header .wide{min-height:68px}header .btn{padding:10px 14px;font-size:14px;min-height:44px}.top{padding:14px 0 36px}h2{margin-top:42px;font-size:24px}.sum{padding:24px 20px 8px}pre{font-size:15px}}
+h3{margin:32px 0 10px;font-size:20px;line-height:1.3;color:var(--navy)}
+ol{margin:0 0 18px;padding-left:26px}ol li::marker{font-weight:700}
+.code{white-space:pre;overflow-x:auto;overflow-wrap:normal;font-size:15px}.code i{font-style:normal;color:#b9c6e6}.code:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+main .read>.key{padding:14px 18px;border-radius:14px;background:#e4ecfd;color:var(--navy);font-weight:600}
+.pic{margin-bottom:22px}.sum ul{margin-bottom:18px}
+@media(max-width:650px){.code{font-size:14px}h3{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wide"><a class="brand" href="./" aria-label="YellowCoder home"><span class="mark"></span><span>YellowCoder<small>Learn. Practice. Get Hired.</small></span></a><a class="btn" href="./#pricing">View plans</a></div></header>
+<main>
+<div class="top"><div class="read">
+<a class="back" href="./#topics">← All sample questions</a>
+<p class="kind">Microservices · Question 720</p>
+<h1>Two microservices depend on each other and one is completely down. How do you hide the downtime from users?</h1>
+<p class="also">The user should not feel that the application is down. How can you achieve this?</p>
+</div></div>
+<div class="read">
+<h2>Answer</h2>
+<p>When two microservices are dependent on each other and one goes down, but you want users not to feel any impact, generally some resilience patterns need to be applied:</p>
+<ol><li>Retry</li><li>Fallback</li><li>Timeout</li><li>Circuit breaker</li></ol>
+
+<h2>1. Retry</h2>
+<ul><li>This pattern enables a service to automatically retry a failed operation a configurable number of times, typically with an increasing delay (exponential back-off) between retries.</li><li>It's useful for handling transient faults such as temporary network glitches, service restarts, or momentary high load situations.</li><li>Try a few times to connect to the dependent service, with increasing wait times between attempts.</li><li>But do not retry indefinitely, or you'll block threads and slow down the user experience.</li></ul>
+<h3>Example</h3>
+<ul><li>Imagine a payment service is temporarily down. A retry might solve the issue without users noticing any problems.</li><li>The load balancer (e.g., Ribbon) tries a different server when the initial one fails, and the request goes through successfully after retrying.</li><li>Retrying could lead to issues like duplicate payments or inconsistent data, so avoid it or use it with caution.</li></ul>
+<pre class="code" tabindex="0"><code>resilience4j.retry:
+  instances:
+    newTransaction:
+      maxAttempts: 3
+      waitDuration: 2s
+      enableExponentialBackoff: false
+      ignoreExceptions:
+        - it.pagopa.transactions.exceptions.UnsatisfiablePspRequestException
+        - it.pagopa.transactions.exceptions.PaymentNoticeAllCCPMismatchException
+        - it.pagopa.transactions.exceptions.TransactionNotFoundException
+        - it.pagopa.transactions.exceptions.AlreadyProcessedException
+        - it.pagopa.transactions.exceptions.NotImplementedException
+        - it.pagopa.transactions.exceptions.InvalidRequestException</code></pre>
+<pre class="code" tabindex="0"><code>@CircuitBreaker(name = "node-backend")
+@Retry(name = "newTransaction")
+public Mono&lt;NewTransactionResponseDto&gt; newTransaction(
+        NewTransactionRequestDto newTransactionRequestDto,
+        ClientIdDto clientIdDto,
+        UUID correlationId,
+        TransactionId transactionId,
+        UUID userId
+) {
+    Transaction.ClientId clientId = Transaction.ClientId.fromString(
+            Optional.ofNullable(clientIdDto)
+                    .map(ClientIdDto::toString)
+                    .orElse(null)
+    );
+    <i>// ...</i>
+}</code></pre>
+<p>Here we configure a retry policy using Resilience4j for a service named newTransaction in our application. This configuration specifies the retry behavior, such as the maximum number of attempts, wait duration between retries, and which exceptions to ignore during retries.</p>
+<ul><li><code>maxAttempts</code>: The maximum number of retry attempts is set to 3. Retry logic will attempt the operation 3 times before failing.</li><li><code>waitDuration</code>: The duration to wait between each retry attempt is 2 seconds.</li><li><code>enableExponentialBackoff</code>: This is set to false, meaning that the retry delay will be constant (2 seconds) rather than exponentially increasing after each retry.</li><li><code>ignoreExceptions</code>: A list of exceptions that should not trigger a retry. In this case, multiple exceptions related to transactions and payments are listed, meaning that if any of these exceptions occur, the retry mechanism will not be triggered.</li></ul>
+
+<h2>2. Fallback</h2>
+<ul><li>Fallback means having a backup plan when a microservice fails or is too slow. Instead of showing an error to users, the system responds with something else — like default data, cached results, or a simple message — to keep things working smoothly.</li><li>Plan backup responses or services in case the main microservices are down.</li><li>Use fallback methods like default replies, cached information, or backup services to make sure the system keeps running without interruptions.</li></ul>
+<pre class="code" tabindex="0"><code>@CircuitBreaker(name = "email-service-circuit-breaker",
+                fallbackMethod = "fallbackMethod")
+@RabbitListener(queues = "${spring.rabbitmq.queue}")
+public void listen(@Payload EmailDto emailDto) {
+    emailService.sendEmailToRecipient(emailDto);
+}
+
+public void fallbackMethod(EmailDto emailDto, Exception ex) {
+    log.error("Circuit is open. Fallback is running. EmailDto: {}, Exception: {}",
+            emailDto, ex.getMessage());
+}</code></pre>
+
+<h2>3. Timeout</h2>
+<ul><li>Timeouts control how long a caller will wait for a response before moving on.</li><li>Set a timeout to avoid waiting forever for external service calls.</li><li>No need to wait indefinitely! If a service takes too long, decide a maximum time to wait for a response, so if the service is too slow, the system can handle it properly and use fallback options.</li><li>Timeouts put a limit on how long operations can run, which prevents system freezes or slowdowns.</li></ul>
+<h3>Example</h3>
+<ul><li>Imagine you are calling an external weather service. You don't want your application to wait forever if the service is slow.</li><li>Set a timeout of 5 seconds — if no response comes in that time, the system throws a timeout exception and proceeds to a fallback, keeping the system active.</li></ul>
+<pre class="code" tabindex="0"><code>resilience4j.timelimiter:
+  instances:
+    backendA:
+      timeoutDuration: 2s
+      cancelRunningFuture: true
+    backendB:
+      timeoutDuration: 1s
+      cancelRunningFuture: false</code></pre>
+<h3>backendA</h3>
+<ul><li><code>timeoutDuration: 2s</code> The call will be allowed to run for up to 2 seconds. If it exceeds this duration, it will be timed out.</li><li><code>cancelRunningFuture: true</code> If the call times out, the underlying Future (or CompletableFuture) will be cancelled. This can be useful for interrupting long-running tasks or freeing up resources.</li></ul>
+<h3>backendB</h3>
+<ul><li><code>timeoutDuration: 1s</code> The call will be allowed to run for up to 1 second.</li><li><code>cancelRunningFuture: false</code> If the call exceeds 1 second and times out, the running task is not cancelled — it may continue in the background. This can be useful if you want the task to complete even if the caller is no longer waiting.</li></ul>
+
+<h2>4. Circuit breaker</h2>
+<p>The circuit breaker pattern is an important concept for ensuring fault tolerance. The circuit breaker manages service calls by transitioning through three distinct states.</p>
+<svg class="pic" viewBox="0 0 360 262" role="img" aria-label="Circuit breaker states. Closed goes to open when the failure rate is above the threshold. Open goes to half-open after the wait duration. Half-open goes back to closed when the failure rate is below the threshold, or to open when it is above." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101b3b"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c22f0c"/></marker></defs>
+<rect x="6" y="24" width="108" height="50" rx="10" fill="#dff3e8"/><text x="60" y="54" text-anchor="middle">CLOSED</text><rect x="246" y="24" width="108" height="50" rx="10" fill="#fcd9cd"/><text x="300" y="54" text-anchor="middle">OPEN</text><rect x="120" y="206" width="120" height="50" rx="10" fill="#fff3c4"/><text x="180" y="236" text-anchor="middle">HALF-OPEN</text><path d="M116 49H242" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><text x="180" y="22" text-anchor="middle" font-size="13" font-weight="500" >failure rate</text><text x="180" y="38" text-anchor="middle" font-size="13" font-weight="500" >above threshold</text><path d="M284 76L200 202" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M228 202L318 78" fill="none" stroke="#c22f0c" stroke-width="2" marker-end="url(#b)"/><path d="M156 204L64 78" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><text x="222" y="114" text-anchor="middle" font-size="13" font-weight="500" >after wait</text><text x="222" y="130" text-anchor="middle" font-size="13" font-weight="500" >duration</text><text x="312" y="158" text-anchor="middle" font-size="13" font-weight="500" >failure rate</text><text x="312" y="174" text-anchor="middle" font-size="13" font-weight="500" >above limit</text><text x="58" y="158" text-anchor="middle" font-size="13" font-weight="500" >failure rate</text><text x="58" y="174" text-anchor="middle" font-size="13" font-weight="500" >below limit</text>
+</svg>
+<h3>CLOSED: this is the initial state</h3>
+<ul><li>All requests are allowed to pass through.</li><li>The circuit remains in this state unless failures exceed a predefined threshold.</li><li>Once the threshold is breached, the circuit "trips" to the OPEN state.</li></ul>
+<svg class="pic" viewBox="0 0 360 112" role="img" aria-label="Service A calls the circuit breaker. The circuit breaker is CLOSED. Requests and responses pass through to Service B." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101b3b"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c22f0c"/></marker></defs>
+<rect x="4" y="14" width="84" height="84" rx="10" fill="#e4ecfd"/><text x="46" y="61" text-anchor="middle">Service A</text><rect x="134" y="14" width="92" height="84" rx="10" fill="#dff3e8"/><text x="180" y="52" text-anchor="middle">CLOSED</text><text x="180" y="70" text-anchor="middle" font-size="13" font-weight="500">breaker</text><rect x="272" y="14" width="84" height="84" rx="10" fill="#dff3e8"/><text x="314" y="61" text-anchor="middle">Service B</text><path d="M90 42H130" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M132 72H92" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M228 42H268" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M270 72H230" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/>
+</svg>
+<h3>OPEN: this state will continue until the timeout period ends</h3>
+<ul><li>Requests are blocked to prevent overloading the failing service.</li><li>This state allows the service to recover by pausing traffic.</li><li>After a specific timeout, the circuit transitions to HALF-OPEN to test if the service has recovered.</li></ul>
+<svg class="pic" viewBox="0 0 360 112" role="img" aria-label="Service A calls the circuit breaker. The circuit breaker is OPEN. No request reaches Service B." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101b3b"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c22f0c"/></marker></defs>
+<rect x="4" y="14" width="84" height="84" rx="10" fill="#e4ecfd"/><text x="46" y="61" text-anchor="middle">Service A</text><rect x="134" y="14" width="92" height="84" rx="10" fill="#fcd9cd"/><text x="180" y="52" text-anchor="middle">OPEN</text><text x="180" y="70" text-anchor="middle" font-size="13" font-weight="500">breaker</text><rect x="272" y="14" width="84" height="84" rx="10" fill="#dff3e8"/><text x="314" y="61" text-anchor="middle">Service B</text><path d="M90 42H130" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M132 72H92" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M241 48l16 16M257 48l-16 16" stroke="#c22f0c" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<h3>HALF-OPEN: this state allows a limited number of requests to go through</h3>
+<ul><li>A limited number of test requests are sent to the service.</li><li>If successful: the circuit resets to CLOSED, allowing normal traffic.</li><li>If failures persist: the circuit reverts to OPEN, continuing to block requests.</li></ul>
+<svg class="pic" viewBox="0 0 360 112" role="img" aria-label="Service A calls the circuit breaker. The circuit breaker is HALF-OPEN. A limited number of requests reach Service B." font-family="inherit" font-size="14" font-weight="700" fill="#101b3b">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101b3b"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c22f0c"/></marker></defs>
+<rect x="4" y="14" width="84" height="84" rx="10" fill="#e4ecfd"/><text x="46" y="61" text-anchor="middle">Service A</text><rect x="134" y="14" width="92" height="84" rx="10" fill="#fff3c4"/><text x="180" y="52" text-anchor="middle">HALF-OPEN</text><text x="180" y="70" text-anchor="middle" font-size="13" font-weight="500">breaker</text><rect x="272" y="14" width="84" height="84" rx="10" fill="#dff3e8"/><text x="314" y="61" text-anchor="middle">Service B</text><path d="M90 42H130" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M132 72H92" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)"/><path d="M228 42H268" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)" stroke-dasharray="5 5"/><path d="M270 72H230" fill="none" stroke="#101b3b" stroke-width="2" marker-end="url(#a)" stroke-dasharray="5 5"/>
+</svg>
+<h3>Circuit breaker configuration</h3>
+<pre class="code" tabindex="0"><code>resilience4j.circuitbreaker:
+  configs:
+    default:
+      slidingWindowSize: 2
+      permittedNumberOfCallsInHalfOpenState: 10
+      waitDurationInOpenState: 10000
+      failureRateThreshold: 50
+      eventConsumerBufferSize: 10
+      registerHealthIndicator: true
+  instances:
+    node-backend:
+      baseConfig: default
+      ignoreExceptions:
+        - it.pagopa.transactions.exceptions.UnsatisfiablePspRequestException
+        - it.pagopa.transactions.exceptions.PaymentNoticeAllCCPMismatchException
+        - it.pagopa.transactions.exceptions.TransactionNotFoundException
+        - it.pagopa.transactions.exceptions.AlreadyProcessedException</code></pre>
+<p>This configures a Resilience4j circuit breaker for a transactions-backend service in our application. It is used by the same <code>newTransaction</code> method shown above, through <code>@CircuitBreaker(name = "node-backend")</code>.</p>
+<ul><li><code>slidingWindowSize</code>: This controls the number of calls to consider for the circuit breaker state. With a value of 2, it will only look at the last two calls to determine whether to open or close the circuit breaker.</li><li><code>permittedNumberOfCallsInHalfOpenState</code>: When the circuit breaker is in the half-open state (i.e., the circuit breaker has been opened due to failures, but you want to test if it can recover), this setting defines how many calls are allowed to pass through before deciding whether to fully close or re-open the circuit breaker. Here it is set to 10.</li><li><code>waitDurationInOpenState</code>: This is the amount of time (in milliseconds) the circuit breaker will remain open before transitioning to half-open. Here it is set to 10000 ms (10 seconds).</li><li><code>failureRateThreshold</code>: This is the percentage of failed calls that would trigger the circuit breaker to open. With a value of 50, the circuit breaker will open if 50% or more of the calls fail.</li><li><code>eventConsumerBufferSize</code>: This controls how many events (e.g., state changes, failures) are buffered in memory. Here it is set to 10.</li><li><code>registerHealthIndicator</code>: If set to true, it registers a health indicator for the circuit breaker, which can be useful for monitoring and health check endpoints.</li><li><code>ignoreExceptions</code>: This is a list of exceptions that will be ignored by the circuit breaker, meaning they won't count as failures that would trigger the circuit breaker to open (e.g., TransactionNotFoundException, AlreadyProcessedException).</li></ul>
+
+<div class="sum"><h2>Summary</h2>
+<p>To ensure users don't feel any impact when one of two interdependent microservices is down, you can implement a combination of resilience patterns and design strategies:</p>
+<ul><li><strong>Fallback mechanism:</strong> Provide a default or cached response when the dependent service is unavailable.</li><li><strong>Circuit breaker</strong> (e.g., Resilience4j, Hystrix): Prevent cascading failures by cutting off requests to the down service and triggering fallback logic quickly.</li><li><strong>Timeouts:</strong> Set short, appropriate timeouts to avoid blocking and ensure responsiveness.</li><li><strong>Retries with backoff:</strong> Attempt the call again with controlled delays, but avoid endless retries.</li></ul></div>
+</div>
+<div class="more"><div class="read"><h2>Want more answers like this?</h2><p>Get 700+ Java interview questions with answers explained.</p><a class="btn" href="./#pricing">View plans →</a></div></div>
+</main>
+<footer><div class="wide"><span>© YellowCoder.in · Java Interview Preparation</span><a href="./#topics">All sample questions</a></div></footer>
+</body>
+</html>
