@@ -116,6 +116,11 @@ footer{padding-bottom:40px}
 .yc-left{margin:14px 0 0;font-size:20px;font-weight:850;color:var(--navy)}.yc-meta{margin:2px 0 20px;font-size:14px;color:var(--muted)}
 .yc-card .btn{margin-top:auto}.yc-card .btn+.btn{margin-top:10px}
 .yc-note{background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px;max-width:560px}.yc-note p{margin:0 0 16px}
+.yc-foot{background:#161616;color:#fff;margin-top:56px;padding:44px 0 36px}
+.yc-foot-main{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}.yc-foot strong{display:block;font-size:26px;line-height:1.2;margin-bottom:14px}.yc-foot .btn{font-size:17px}
+.yc-foot nav{display:flex;flex-wrap:wrap;gap:0 28px;font-size:16px;font-weight:700}.yc-foot nav a{display:flex;align-items:center;min-height:44px}.yc-foot nav a:hover{text-decoration:underline}
+.yc-foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:32px;padding-top:20px;border-top:1px solid #ffffff30;font-size:13px;color:#c9c9c4}
+.yc-foot .wrap{padding-right:0}@media(max-width:1340px){.yc-foot .wrap{padding-right:64px}}
 @media(max-width:650px){.yc-mine{padding:30px 0 34px}#signin{width:100%;justify-content:center}}
 </style>
 </head>
@@ -757,7 +762,9 @@ footer{padding-bottom:40px}
   <div class="wrap final-cta"><h2>Your Next Java Interview Deserves Better Prep.</h2><p>Build confidence one question at a time with focused Java interview preparation from YellowCoder.</p><a class="btn" href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20getting%20access%20to%20the%20Java%20Interview%20Preparation%20website." target="_blank" rel="noopener">Start Preparing Today <span>→</span></a></div>
 </section>
 </main>
-<footer><div class="wrap footer-row"><div><div class="footer-brand">YellowCoder</div><div>Learn. Practise. Get Hired.</div></div><div>© <span id="year"></span> YellowCoder.in · Java Interview Preparation</div><div><a href="#home">Back to top ↑</a></div><div class="made-in" style="flex-basis:100%;text-align:center;font-size:13px;font-weight:700">Made in Bengaluru for all developers across the world <span role="img" aria-label="love">❤️</span></div></div></footer>
+<footer class="yc-foot"><div class="wrap"><div class="yc-foot-main"><div><strong>Practise on your phone too</strong><a class="btn btn-yellow" href="https://play.google.com/store/apps/details?id=com.yellowcoder.javaprep" target="_blank" rel="noopener">Get the Android app</a></div>
+<nav aria-label="YellowCoder links"><a href="https://www.yellowcoder.in">Website</a><a href="https://www.youtube.com/@backend.interview.preparation" target="_blank" rel="noopener">YouTube</a><a href="#home">Back to top ↑</a></nav></div>
+<div class="yc-foot-end"><span>© <span id="year"></span> YellowCoder.in · Java Interview Preparation</span><span>Made in Bengaluru for all developers across the world <span role="img" aria-label="love">❤️</span></span></div></div></footer>
 <script>
 document.querySelectorAll('.faq button').forEach(function(button){button.addEventListener('click',function(){var item=button.closest('.faq');var open=item.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.querySelector('span:last-child').textContent=open?'−':'+';});});
 document.getElementById('year').textContent=new Date().getFullYear();
