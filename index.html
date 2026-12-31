@@ -1,104 +1,816 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yellowcoder</title><meta name="description" content="Prepare for your Java backend interview with Yellowcoder.">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#FFD633">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap">
-<script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Prepare for Java interviews with 700+ interview questions, scenario-based answers, and regularly updated Java, Spring Boot and microservices topics.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>YellowCoder — Prepare Smarter for Java Interviews</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.5 Archivo,Arial,sans-serif;color:#161616;background:#fff}
-a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #0B4FA8;outline-offset:3px}[hidden]{display:none!important}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-header,.hero{background:#FFD633}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-size:23px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
-#account{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:15px;overflow-wrap:anywhere}
-#switch{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
-.hero .wrap{padding-top:44px;padding-bottom:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:44px;align-items:center}
-h1{margin:0 0 18px;font-size:clamp(42px,6vw,72px);line-height:1;font-weight:850;font-stretch:88%;letter-spacing:-.03em;text-wrap:balance}
-.lead{margin:0 0 26px;font-size:20px;line-height:1.45;max-width:30em}
-.small{margin:12px 0 0;font-size:15px;max-width:32em}#signin{min-height:44px}
-.q{background:#fff;border:2px solid #161616;border-radius:16px;overflow:hidden;min-width:0}.q div{padding:22px 24px}.q h2{margin:0 0 8px;font-size:24px;line-height:1.2}.q p{margin:0}
-pre{margin:0;padding:20px 24px;background:#161616;color:#F4F4F0;font:14px/1.65 "JetBrains Mono",monospace;overflow-x:auto}pre b{color:#FFD633;font-weight:400}
-.in .hero .wrap{display:block;padding-top:28px;padding-bottom:36px}.in h1{font-size:clamp(36px,5vw,56px);margin-bottom:8px}.in .lead{margin:0}
-section h2.t{margin:0 0 24px;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.025em}
-#mine{padding-top:48px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:#FFF3BF;border-radius:16px;padding:26px}
-.name{display:flex;justify-content:space-between;align-items:center;gap:12px}.name h3{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
-.state{background:#161616;color:#FFD633;font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px}
-.left{margin:14px 0 0;font-size:21px;font-weight:700}.meta{margin:2px 0 22px;color:#4A4A4A}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:#161616;color:#fff;font-weight:700;font-size:18px;text-decoration:none;margin-top:auto}
-.btn.alt{background:none;color:#161616;border:2px solid #161616;margin-top:12px}
-.note{background:#F3F3EF;border-radius:16px;padding:26px;max-width:560px}.note p{margin:0 0 12px}.note .btn{margin-top:18px}
-#topics{padding-top:64px;padding-bottom:72px}.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
-.topics div{border-top:3px solid #161616;padding:16px 0 28px}.topics h3{margin:0 0 4px;font-size:22px;font-weight:800}.topics p{margin:0;color:#4A4A4A}
-footer{background:#161616;color:#fff}footer .wrap{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-footer strong{display:block;font-size:26px;line-height:1.2;margin-bottom:14px}footer .btn{background:#FFD633;color:#161616;display:inline-flex}
-footer nav{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600}footer nav a{display:flex;align-items:center;min-height:44px}
-</style></head><body>
-<header><div class="wrap"><a class="logo" href="./"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#161616"/><path d="M13 10l-6 7 6 7M21 10l6 7-6 7" fill="none" stroke="#FFD633" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Yellowcoder</a>
-<div id="account" hidden><span id="email"></span><button id="switch">Switch account</button></div></div></header>
-<main>
-<div class="hero"><div class="wrap"><div><h1 id="title">Crack your Java backend interview</h1>
-<p class="lead" id="lead">Questions with answers, code and real scenarios, from your first job to senior backend roles.</p>
-<div id="door"><div id="signin"></div><p class="small">Already a member? Sign in with the Google account whose email you gave when you paid. We only use your email address to find your subscriptions.</p></div></div>
-<div class="q" id="sample"><div><h2>What is encapsulation in OOP?</h2><p>Wrapping data and the code that uses it into one unit, with controlled access to protect the data.</p></div>
-<pre><b>public class</b> Car {
-  <b>private int</b> year;
+:root{--navy:#101b3b;--yellow:#ffd21f;--yellow2:#ffbf00;--green:#079b55;--pale:#fff8d9;--ink:#172033;--muted:#5e6677;--line:#e7eaf0;--white:#fff;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.55}a{color:inherit;text-decoration:none}button,a{ -webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid #eef0f4}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.nav-actions .btn{padding:12px 19px}.login-btn{border:2px solid var(--navy);color:var(--navy);font-weight:900}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:27px;letter-spacing:-1.2px;color:var(--navy)}.brand-mark{width:38px;height:38px;border:5px solid var(--yellow2);border-radius:11px;display:grid;place-items:center;position:relative;transform:rotate(-4deg)}.brand-mark:before{content:"";width:12px;height:12px;background:var(--navy);border-radius:3px;box-shadow:9px 8px 0 var(--yellow2)}.brand small{display:block;font-size:10px;letter-spacing:.1px;color:#626a7b;font-weight:700;margin-top:-5px}.navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:750}.navlinks a:hover{color:#b78b00}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:850;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #15234a1a}.btn-yellow{background:var(--yellow);color:#111827}.btn-green{background:var(--green);color:#fff}.btn-outline{border:1px solid #d8deea;background:#fff;color:var(--navy)}
+.hero{background:linear-gradient(115deg,#f5f8ff 0%,#fff 60%,#fff8dc 100%);overflow:hidden}.hero-grid{min-height:490px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:28px;padding-top:42px;padding-bottom:48px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:1.3px;font-weight:900;color:#675000;background:#fff0a7;border-radius:99px;padding:8px 13px}.hero h1{font-size:clamp(38px,5.1vw,64px);line-height:1.03;letter-spacing:-2.8px;color:var(--navy);margin:20px 0 18px;font-weight:950}.marker{position:relative;z-index:0;white-space:nowrap}.marker:after{content:"";position:absolute;left:-2px;right:-5px;bottom:1px;height:15px;background:var(--yellow);z-index:-1;border-radius:5px;transform:rotate(-1.5deg)}.hero p{font-size:18px;color:#4b5568;max-width:530px;margin:0 0 24px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-auth-actions .btn{min-width:145px;font-size:16px;padding:15px 24px}.hero-auth-actions .login-btn{background:#fff}.trustline{display:flex;align-items:center;gap:9px;margin-top:20px;font-size:12px;color:#687184;font-weight:700}.trust-dot{width:9px;height:9px;border-radius:50%;background:#18a566;box-shadow:0 0 0 4px #d9f8e8}
+.hero-art{position:relative;min-height:390px;display:grid;place-items:center}.orbit{position:absolute;width:min(100%,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7c8 0,#ffe98a 45%,#ffdc4b 100%);opacity:.9}.mock-dashboard{position:relative;width:min(100%,430px);background:#fff;border:1px solid #e8eaf0;border-radius:24px;padding:22px;box-shadow:0 24px 70px #101b3b20;transform:rotate(2deg)}.mock-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf0f5;padding-bottom:15px}.mock-label{font-size:12px;font-weight:850;color:#778093}.mock-pill{font-size:10px;font-weight:900;color:#067b43;background:#e2f8eb;padding:6px 9px;border-radius:30px}.mock-title{font-size:21px;font-weight:900;color:var(--navy);margin:18px 0 4px}.mock-sub{font-size:12px;color:#7b8493}.progress{height:7px;background:#edf0f4;border-radius:99px;margin:16px 0 19px;overflow:hidden}.progress span{display:block;width:72%;height:100%;background:var(--green);border-radius:99px}.q-card{border:1px solid #e8ebf2;border-radius:14px;padding:13px;margin-top:10px;display:flex;gap:12px;align-items:center}.q-icon{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff3b8;font-weight:900;color:#8b6500}.q-card:nth-of-type(2) .q-icon{background:#e0f7e9;color:#07874b}.q-card:nth-of-type(3) .q-icon{background:#e8edff;color:#3557b7}.q-card strong{font-size:13px;display:block;color:var(--navy)}.q-card small{font-size:11px;color:#7b8493}.float-chip{position:absolute;z-index:2;background:#fff;border:1px solid #edf0f5;border-radius:15px;padding:12px 15px;box-shadow:0 12px 35px #101b3b18;font-size:12px;font-weight:850;color:var(--navy)}.float-chip b{color:var(--green);font-size:18px;display:block}.chip-one{top:20px;right:-2px;transform:rotate(4deg)}.chip-two{bottom:18px;left:-12px;transform:rotate(-4deg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 12px 40px #101b3b06;margin-top:-18px;position:relative;z-index:2}.stat{padding:22px 16px;text-align:center;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-size:25px;color:var(--navy);display:block;letter-spacing:-.7px}.stat span{font-size:12px;color:#697286;font-weight:700}
+section{padding:0px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 36px}.section-head .eyebrow{margin-bottom:12px}.section-head h2{font-size:clamp(30px,4vw,43px);line-height:1.1;letter-spacing:-1.6px;color:var(--navy);margin:0 0 12px}.section-head p{color:var(--muted);margin:0;font-size:16px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{text-align:center;padding:24px 16px 20px;border:1px solid #edf0f5;border-radius:20px;background:#fff}.step-icon{width:78px;height:78px;border-radius:24px;margin:0 auto 17px;display:grid;place-items:center;font-size:31px;background:#e2f4ff}.step:nth-child(2) .step-icon{background:#dff9e9}.step:nth-child(3) .step-icon{background:#fff1b9}.step:nth-child(4) .step-icon{background:#eee5ff}.step-num{display:inline-block;background:var(--navy);color:#fff;border-radius:30px;padding:6px 13px;font-size:12px;font-weight:850}.step h3{font-size:17px;color:var(--navy);margin:14px 0 7px}.step p{font-size:13px;color:var(--muted);margin:0}
+.demo{background:var(--pale);border-radius:28px;padding:42px;display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:center;overflow:hidden}.phone{width:min(100%,290px);margin:auto;background:#111827;border-radius:34px;padding:9px;box-shadow:0 20px 40px #101b3b25;transform:rotate(-3deg)}.phone-screen{background:#f7f8fb;border-radius:27px;padding:19px 13px;min-height:360px}.phone-notch{width:85px;height:17px;background:#111827;border-radius:0 0 12px 12px;margin:-19px auto 18px}.phone-brand{font-weight:900;color:var(--navy);font-size:17px}.phone-caption{font-size:10px;color:#727b8d;margin-bottom:15px}.phone-banner{background:linear-gradient(135deg,#ffdc43,#ffbf00);padding:15px;border-radius:13px;font-weight:900;color:#17213d;margin-bottom:10px}.phone-item{background:white;border:1px solid #eceef3;border-radius:12px;padding:12px;margin-top:9px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;gap:6px}.phone-item small{display:block;font-weight:500;color:#6e7788}.demo-copy h2{font-size:clamp(31px,4vw,44px);line-height:1.1;letter-spacing:-1.5px;color:var(--navy);margin:0 0 14px}.demo-copy p{font-size:16px;color:#525c70;max-width:480px}.demo-copy .btn{margin-top:12px}.scribble{font-size:14px;color:#7b6400;font-weight:850;margin-top:17px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.category{padding:23px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:.2s;display:flex;align-items:center;min-height:82px}.category:hover{border-color:#f0c700;transform:translateY(-3px);box-shadow:0 12px 25px #101b3b0b}.category-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.category-icon{width:45px;height:45px;border-radius:13px;background:#fff3b0;display:grid;place-items:center;font-size:22px}.arrow{font-size:22px;color:#a1a8b5}.category h3{margin:0;font-size:18px;color:var(--navy)}
+.topic-link{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;min-height:105px;color:inherit;cursor:pointer}
+.topic-link h3{margin:0;font-size:18px;color:var(--navy)}
+.topic-demo{font-size:12px;font-weight:850;color:#087c48;display:inline-flex;align-items:center;gap:6px}
+.topic-link:hover .topic-demo{text-decoration:underline}
+.topic-link:focus-visible{outline:3px solid var(--yellow2);outline-offset:3px}
+.category p{margin:0 0 13px;font-size:13px;color:var(--muted)}.category a{font-size:13px;color:#087c48;font-weight:850}
+.benefits{background:#f7f9fc}.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.benefit{text-align:center;padding:22px 16px}.benefit-icon{font-size:29px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:#dff9e9}.benefit:nth-child(2) .benefit-icon{background:#fff0b2}.benefit:nth-child(3) .benefit-icon{background:#e2eaff}.benefit:nth-child(4) .benefit-icon{background:#f0e4ff}.benefit h3{font-size:16px;margin:0 0 5px;color:var(--navy)}.benefit p{font-size:13px;color:var(--muted);margin:0}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:800px;margin:auto}.price-card{border:1px solid var(--line);border-radius:23px;padding:30px;background:#fff;position:relative}.price-card.featured{border:2px solid var(--yellow2);box-shadow:0 15px 40px #ffd21f24}.popular{position:absolute;top:-14px;right:22px;background:var(--yellow);color:#252525;font-size:11px;font-weight:950;border-radius:30px;padding:7px 12px}.price-card h3{color:var(--navy);margin:0;font-size:21px}.price-card .desc{font-size:13px;color:var(--muted);margin:5px 0 19px}.price{font-size:45px;letter-spacing:-2px;font-weight:950;color:var(--navy);line-height:1.1}.price small{font-size:14px;letter-spacing:0;color:#727b8d;font-weight:650}.price-note{font-size:12px;color:#16824f;font-weight:800;margin-top:8px}.feature-list{list-style:none;padding:0;margin:23px 0}.feature-list li{padding:8px 0;font-size:14px;color:#424b5d}.feature-list li:before{content:"✓";font-weight:950;color:#079b55;margin-right:10px}.price-card .btn{width:100%}
+.faqs{max-width:800px;margin:auto}.faq{border-bottom:1px solid var(--line)}.faq button{width:100%;background:none;border:0;padding:20px 0;display:flex;justify-content:space-between;gap:15px;text-align:left;font:inherit;font-weight:850;color:var(--navy);cursor:pointer}.faq-answer{display:none;color:var(--muted);font-size:14px;padding:0 25px 20px 0}.faq.open .faq-answer{display:block}.faq button span:last-child{font-size:22px;color:#a17b00}
+.final-cta{background:var(--navy);color:#fff;border-radius:28px;padding:45px;text-align:center}.final-cta h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.3px;line-height:1.1;margin:0 0 13px}.final-cta p{color:#c9d0e1;margin:0 auto 23px;max-width:590px}.final-cta .btn{background:var(--yellow);color:#111827}
+footer{padding:30px 0;color:#788195;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}.footer-brand{font-size:18px;font-weight:950;color:var(--navy)}
+@media(max-width:900px){.navlinks{gap:15px}.hero-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:48px}.steps{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.benefit-grid{grid-template-columns:repeat(2,1fr)}.demo{gap:25px;padding:30px}}
+@media(max-width:650px){.wrap{width:min(100% - 28px,var(--max))}.nav{height:68px}.brand{font-size:23px}.brand-mark{width:32px;height:32px;border-width:4px}.navlinks{display:none}.nav-actions{gap:7px}.nav-actions .btn{padding:10px 12px;font-size:12px;border-radius:12px}.hero-grid{grid-template-columns:1fr;padding-top:35px;gap:10px}.hero h1{font-size:43px;letter-spacing:-2px}.hero p{font-size:16px}.hero-art{min-height:340px;margin-top:4px}.mock-dashboard{width:min(90%,390px);padding:17px}.chip-one{right:0;top:8px}.chip-two{left:0;bottom:2px}.stats{grid-template-columns:repeat(2,1fr);margin-top:0}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat{padding:17px 8px}.stat strong{font-size:22px}section{padding:58px 0}.steps{gap:10px}.step{padding:18px 10px}.step-icon{width:64px;height:64px;font-size:26px}.step h3{font-size:15px}.step p{font-size:12px}.demo{grid-template-columns:1fr;padding:25px 18px;gap:25px}.phone{width:245px}.phone-screen{min-height:330px}.demo-copy h2{font-size:34px}.categories{grid-template-columns:1fr}.benefit-grid{gap:4px}.benefit{padding:18px 8px}.pricing-grid{grid-template-columns:1fr;gap:24px}.price-card{padding:25px 22px}.final-cta{padding:34px 20px}.hero-actions .btn{width:100%}.section-head p{font-size:14px}}
 
-  <b>public void</b> setYear(<b>int</b> year) {
-    <b>if</b> (year &gt;= 1900) {
-      <b>this</b>.year = year;
-    }
-  }
-}</pre></div></div></div>
-<section id="mine" class="wrap" aria-live="polite" hidden></section>
-<section id="topics" class="wrap"><h2 class="t">What you will prepare</h2><div class="topics">
-<div><h3>Java</h3><p>OOPS, Core Java, Strings, Collections, Java 8 to 21, Streams, Multithreading, JVM</p></div>
-<div><h3>Spring and web</h3><p>Spring Framework, Spring Boot, Spring Security, REST APIs, JWT</p></div>
-<div><h3>Database</h3><p>SQL, SQL coding, Hibernate</p></div>
-<div><h3>Microservices and cloud</h3><p>Microservices, Kafka, Docker, Kubernetes, AWS</p></div>
-<div><h3>Coding and scenarios</h3><p>Java coding, Streams coding, output questions, real project scenarios</p></div>
-<div><h3>HR and projects</h3><p>HR, hiring manager and behavioral rounds, project questions</p></div></div></section>
+.topic-link .topic-demo{margin-top:2px;font-size:10px;letter-spacing:1px;padding:6px 10px}
+.topic-link:hover .topic-demo{ text-decoration:none;filter:brightness(.97) }
+
+
+.testimonials{background:#f7f9fc}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.testimonial-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 10px 28px #101b3b08}
+.testimonial-stars{color:#d99b00;font-size:19px;letter-spacing:2px;margin-bottom:13px}
+.testimonial-card blockquote{margin:0 0 20px;color:#424b5d;font-size:15px;line-height:1.7}
+.testimonial-name{margin:0;color:var(--navy);font-size:14px;font-weight:900}
+.testimonial-role{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+.testimonial-disclaimer{margin:18px 0 0;text-align:center;color:#7a8291;font-size:12px}
+@media(max-width:650px){.testimonial-grid{grid-template-columns:1fr}}
+
+
+.old-price{font-size:20px;letter-spacing:0;color:#8991a0;text-decoration:line-through;font-weight:750;margin-right:5px;vertical-align:middle}
+.pricing-grid-four{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px}
+.pricing-grid-four .price-card{padding:26px 22px}
+.pricing-grid-four .price{font-size:36px;letter-spacing:-1.4px}
+.pricing-grid-four .price small{font-size:12px;letter-spacing:0}
+.pricing-grid-four .feature-list li{font-size:13px}
+@media(max-width:900px){.pricing-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.pricing-grid-four{grid-template-columns:1fr}.pricing-grid-four .price-card{padding:25px 22px}}
+.floating-socials{position:fixed !important;right:20px !important;bottom:calc(22px + env(safe-area-inset-bottom, 0px)) !important;top:auto !important;left:auto !important;z-index:2147483647 !important;display:flex;flex-direction:column;gap:12px;transform:none !important;contain:none !important;}
+.floating-social{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 22px #101b3b30;transition:transform .18s,box-shadow .18s}
+.floating-social:hover{transform:translateY(-3px);box-shadow:0 12px 26px #101b3b40}
+.floating-social svg{width:28px;height:28px;fill:currentColor}
+.playstore-float{background:#fff;border:1px solid #e7eaf0}
+.ios-wrap{position:relative}
+.ios-float{background:#111827;border:0;padding:0;cursor:pointer;font:900 16px system-ui,sans-serif}
+.ios-msg{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#101b3b;color:#fff;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:800;box-shadow:0 8px 22px #101b3b30}
+.ios-msg:empty{display:none}
+.whatsapp-float{background:#25D366}
+.instagram-float{background:linear-gradient(135deg,#833AB4 0%,#E1306C 52%,#FCAF45 100%)}
+.floating-social:focus-visible{outline:3px solid var(--yellow2);outline-offset:4px}
+@media(max-width:650px){.floating-socials{right:14px !important;bottom:calc(16px + env(safe-area-inset-bottom, 0px)) !important;top:auto !important;left:auto !important;gap:10px}.floating-social{width:48px;height:48px}.floating-social svg{width:25px;height:25px}}
+
+
+.app-download{padding:40px 0}
+.app-box{background:var(--navy);color:#fff;border-radius:28px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.app-box h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-1px}
+.app-box p{margin:0;color:#c9d0e1;max-width:480px}
+.app-box .app-note{flex-basis:100%;max-width:none;text-align:left;font-size:13px}.app-note strong{color:var(--yellow)}
+.app-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.store-btn{display:flex;align-items:center;gap:12px;min-width:210px;padding:13px 20px;border-radius:14px}
+.store-btn svg{width:28px;height:28px;flex:none;fill:currentColor}
+.store-btn small{display:block;font-size:11px;font-weight:700}
+.store-btn strong{display:block;font-size:18px;line-height:1.2}
+.store-android{background:var(--yellow);color:#111827;transition:transform .18s}
+.store-android:hover{transform:translateY(-2px)}
+.store-android:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.store-ios{border:1px dashed #ffffff70;color:#fff;cursor:default}
+@media(max-width:650px){.app-box .app-note{text-align:left}.app-download{padding:36px 0}.app-box{padding:28px 20px}.app-buttons,.store-btn{width:100%}}
+.category.plans-card{background:var(--yellow);border-color:var(--yellow);color:var(--navy);text-align:left}
+.plans-card p{margin:0;color:var(--navy);font-size:14px}
+.plans-card strong{font-size:13px;margin-top:6px}
+#pricing{scroll-margin-top:100px}
+footer{padding-bottom:40px}
+@media(max-width:650px){footer .made-in{padding-right:56px}}
+.live-line{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:850;color:var(--navy);margin-bottom:14px}
+.live-line{margin-bottom:6px}
+.hero .trustline{margin:0 0 16px}
+.live-line>svg{margin:0}
+#testimonials{padding:56px 0;margin:48px 0;scroll-margin-top:80px}
+.testimonial-grid.collapsed .extra{display:none}
+.more-wrap{text-align:center;margin-top:22px}
+.more-wrap [hidden]{display:none}
+.pricing-grid-four .price-card:nth-child(1){background:#eaf4ff;border-color:#9cc8f5}.pricing-grid-four .price-card:nth-child(2){background:#e8f9ef;border-color:#8fd6ae}.pricing-grid-four .price-card:nth-child(3){background:#fff6cc;border:2px solid #ffbf00}
+
+/* Google sign-in and the member's subscriptions */
+[hidden]{display:none!important}
+#signin,#signin-top{min-width:40px;min-height:40px;display:flex;align-items:center}.hero-auth-actions{align-items:center}
+.hero .yc-hint{font-size:13px;margin:14px 0 0;max-width:460px}
+.yc-mine{background:var(--pale);padding:44px 0 48px;scroll-margin-top:78px}
+.yc-mine h1{margin:0 0 6px;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-1.6px;font-weight:950;color:var(--navy)}
+.yc-lead{margin:0;font-size:18px;color:#4b5568}.yc-who{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:4px 0 20px;font-size:14px;color:#4b5568;overflow-wrap:anywhere}
+.yc-who button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:850;color:var(--navy);text-decoration:underline;cursor:pointer}
+.yc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.yc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px}
+.yc-name{display:flex;justify-content:space-between;align-items:center;gap:12px}.yc-name h2{margin:0;font-size:25px;letter-spacing:-.6px;color:var(--navy)}
+.yc-state{background:#e2f8eb;color:#067b43;font-size:13px;font-weight:850;padding:5px 12px;border-radius:30px}
+.yc-left{margin:14px 0 0;font-size:20px;font-weight:850;color:var(--navy)}.yc-meta{margin:2px 0 20px;font-size:14px;color:var(--muted)}
+.yc-card .btn{margin-top:auto}.yc-card .btn+.btn{margin-top:10px}
+.yc-note{background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px;max-width:560px}.yc-note p{margin:0 0 16px}
+@media(max-width:650px){.yc-mine{padding:30px 0 34px}#signin{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<!-- Floating WhatsApp and Instagram shortcuts -->
+<div class="floating-socials" aria-label="Contact and social links" style="position:fixed;right:20px;bottom:22px;top:auto;left:auto;z-index:2147483647;display:flex;flex-direction:column;gap:12px;">
+  <a class="floating-social playstore-float" href="https://play.google.com/store/apps/details?id=com.yellowcoder.javaprep" target="_blank" rel="noopener noreferrer" aria-label="Download our Android app on Google Play" title="Get the Android app">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.5 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z"/><path fill="#00f076" d="M3.6 2.3c.3-.2.8-.2 1.2.1l12 6.800-3.300 2.800Z"/><path fill="#ffce00" d="m16.800 9.200 3.500 2c.9.500.9 1.100 0 1.600l-3.500 2-3.300-2.800Z"/><path fill="#ff3a44" d="m13.500 12 3.300 2.800-12 6.800c-.4.300-.9.300-1.200.1Z"/></svg>
+  </a>
+  <div class="ios-wrap">
+    <button type="button" class="floating-social ios-float" aria-label="iOS app" title="iOS app">iOS</button>
+    <span class="ios-msg" role="status"></span>
+  </div>
+  <a class="floating-social whatsapp-float" href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20getting%20access%20to%20the%20Java%20Interview%20Preparation%20website." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.32-1.66a11.9 11.9 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.47-8.42ZM12.1 21.76h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.52-5.24C2.18 6.44 6.66 1.96 12.1 1.96c2.64 0 5.12 1.03 6.98 2.89a9.8 9.8 0 0 1 2.89 6.99c0 5.44-4.43 9.92-9.87 9.92Zm5.42-7.42c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.25-.58-.5-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.5 1.7.64.72.23 1.37.2 1.88.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </a>
+  <a class="floating-social instagram-float" href="https://www.instagram.com/backend.interview.preparation/" target="_blank" rel="noopener noreferrer" aria-label="Visit us on Instagram" title="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.7" cy="6.5" r="1.3" fill="currentColor"/></svg>
+  </a>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="YellowCoder home"><span class="brand-mark"></span><span>YellowCoder<small>Learn. Practise. Get Hired.</small></span></a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#app">App</a><a href="#how">How</a><a href="#topics">Topics</a><a href="#pricing">Pricing</a><a href="#testimonials">Testimonials</a><a href="#faqs">FAQs</a></nav>
+    <div class="nav-actions"><div id="signin-top"></div><a class="btn btn-outline login-btn" id="mine-link" href="#mine" hidden>My plan</a><a class="btn btn-yellow"  href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20getting%20access%20to%20the%20Java%20Interview%20Preparation%20website." target="_blank" rel="noopener">Get Access <span aria-hidden="true">→</span></a></div>
+  </div>
+</header>
+<main>
+<section class="yc-mine" id="mine" aria-live="polite" hidden><div class="wrap"><h1 id="yc-title"></h1><p class="yc-lead" id="yc-lead"></p><p class="yc-who"><span id="yc-email"></span><button type="button" id="yc-switch">Switch account</button></p><div id="yc-box"></div></div></section>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="live-line"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex:none"><circle cx="9" cy="9" r="9" fill="#18a566" opacity=".25"/><circle cx="9" cy="9" r="5.5" fill="#18a566"><animate attributeName="opacity" values="1;0.35;1" dur="1.2s" repeatCount="indefinite"/></circle></svg>890 preparing this month</div>
+      <div class="trustline">Fresh questions and answers added regularly</div>
+      <span class="eyebrow">⚡ Your next interview starts here</span>
+      <h1>Java Interview <span class="marker">Preparation</span></h1>
+      <p>Prepare with 700+ Java interview questions, practical scenario-based answers, and the backend topics interviewers actually ask.</p>
+      <div class="hero-actions hero-auth-actions"><div id="signin"></div><a class="btn btn-yellow"  href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20getting%20access%20to%20the%20Java%20Interview%20Preparation%20website." target="_blank" rel="noopener">Get Access <span>→</span></a></div>
+      <p class="yc-hint" id="hint">Already a member? Sign in with the Google account whose email you gave when you paid. We only use your email address to find your subscriptions.</p>
+    </div>
+    <div class="hero-art" aria-label="Illustration of an interview preparation dashboard">
+      <div class="orbit"></div>
+      <div class="float-chip chip-one"><b>700+</b>Interview Q&amp;A<br>ASKED in last 6 months</div>
+      <div class="float-chip chip-two">✓ Scenario-based<br>answers</div>
+      <div class="mock-dashboard">
+        <div class="mock-top"><div><strong style="color:#101b3b">YellowCoder</strong><div class="mock-label">YOUR PREPARATION HUB</div></div><span class="mock-pill">READY TO LEARN</span></div>
+        <div class="mock-title">Today's Interview Prep</div><div class="mock-sub">Small steps. Strong answers. More confidence.</div>
+        <div class="progress"><span></span></div>
+        <div class="q-card"><div class="q-icon">☕</div><div><strong>Core Java &amp; Collections</strong><small>HashMap · OOP · Java 8+</small></div></div>
+        <div class="q-card"><div class="q-icon">⚙</div><div><strong>Spring Boot &amp; APIs</strong><small>Security · REST · Microservices</small></div></div>
+        <div class="q-card"><div class="q-icon">◈</div><div><strong>Real-world Scenarios</strong><small>Explain the why, not just the what</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><strong>700+</strong><span>Interview Questions</span></div><div class="stat"><strong>Scenario-based</strong><span>Practical Answers</span></div><div class="stat"><strong>Daily</strong><span>Learning Updates</span></div><div class="stat"><strong>Anytime</strong><span>Learn at Your Pace</span></div>
+  </div>
+</div>
+
+<section class="app-download" id="app">
+  <div class="wrap">
+    <div class="app-box">
+      <div>
+        <h2>Prepare on Your Phone</h2>
+        <p>Get the YellowCoder app on Android. The iOS app is going live on 14 February.</p>
+      </div>
+      <div class="app-buttons">
+        <a class="store-btn store-android" href="https://play.google.com/store/apps/details?id=com.yellowcoder.javaprep" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5Z"/></svg>
+          <span><small>Android app</small><strong>Get it on Google Play</strong></span>
+        </a>
+        <div class="store-btn store-ios">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm0 3v15h10V4H7Zm3.500 16.200v1.300h3v-1.300h-3Z"/></svg>
+          <span><small>iOS app</small><strong>Going live on 14 Feb</strong></span>
+        </div>
+      </div>
+      <p class="app-note"><strong>Please Note:</strong> App subscriptions and website subscriptions are separate and managed independently.<br>We're building our apps with lots of love ❤️ and continuously working to make your learning experience even better. Thank you for being part of our journey! ❤️</p>
+    </div>
+  </div>
+</section>
+<!--section id="how">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Simple and focused</span><h2>How YellowCoder Works</h2><p>A clear path from revising concepts to explaining them confidently in your next interview.</p></div>
+    <div class="steps">
+      <article class="step"><div class="step-icon">🎯</div><span class="step-num">1. Choose a Topic</span><h3>Focus Your Prep</h3><p>Pick the Java or backend topic you need to strengthen.</p></article>
+      <article class="step"><div class="step-icon">📚</div><span class="step-num">2. Learn the Answer</span><h3>Understand the Why</h3><p>Review clear explanations, examples, and key takeaways.</p></article>
+      <article class="step"><div class="step-icon">🧠</div><span class="step-num">3. Practise Scenarios</span><h3>Think Like an Engineer</h3><p>Prepare for follow-up questions and real project situations.</p></article>
+      <article class="step"><div class="step-icon">🚀</div><span class="step-num">4. Interview Confidently</span><h3>Explain with Clarity</h3><p>Revise regularly and be ready to discuss your decisions.</p></article>
+    </div>
+  </div>
+</section-->
+<section style="padding-top:0">
+  <div class="wrap demo">
+    <div class="phone" aria-label="Sample mobile interview question page"><div class="phone-screen"><div class="phone-notch"></div><div class="phone-brand">YellowCoder ☕</div><div class="phone-caption">JAVA INTERVIEW PREPARATION</div><div class="phone-banner">Question of the day<br><span style="font-size:12px;font-weight:700">How does HashMap work internally?</span></div><div class="phone-item"><div>Core Java<small>HashMap internals</small></div><span>→</span></div><div class="phone-item"><div>Java 8 Streams<small>Scenario-based Q&amp;A</small></div><span>→</span></div><div class="phone-item"><div>Spring Boot<small>REST APIs &amp; Security</small></div><span>→</span></div><div style="margin-top:15px;background:#079b55;color:white;text-align:center;padding:11px;border-radius:10px;font-size:12px;font-weight:850">Keep Learning Every Day ✓</div></div></div>
+    <div class="demo-copy"><span class="eyebrow">Made for real interviews</span><h2>Know the Answer.<br><span class="marker">Explain the Reason.</span></h2><p>Interviewers often go beyond definitions. Practise the follow-up questions, trade-offs, and real-world scenarios that help you demonstrate practical understanding.</p><p style="font-size:13px;font-weight:800;color:#7b6400">No complicated roadmap. Just focused preparation, one topic at a time.</p><a class="btn btn-yellow" href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20getting%20access%20to%20the%20Java%20Interview%20Preparation%20website." target="_blank" rel="noopener">Get Access <span>→</span></a>    
+    </div>
+  </div>
+</section>
+<section id="topics">
+  <div class="wrap final-cta"><h2>Sample Question Answers</h2><p>Cover the fundamentals, frameworks, and production concepts that come up in Java developer interviews.</p>
+   <div class="categories">
+      <a class="category topic-link" href="https://www.yellowcoder.in/corejava" aria-label="Click to see demo for Core Java"><h3>Core Java</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="https://www.yellowcoder.in/multithreading" aria-label="Click to see demo for Multithreading"><h3>Multithreading</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="https://www.yellowcoder.in/springboot" aria-label="Click to see demo for Spring Boot"><h3>Spring Boot</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="https://www.yellowcoder.in/springsecurity" aria-label="Click to see demo for Spring Security"><h3>Spring Security</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="https://www.yellowcoder.in/microservices" aria-label="Click to see demo for Microservices"><h3>Microservices</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+       <a class="category topic-link" href="https://www.yellowcoder.in/kafka" aria-label="Click to see demo for Kafka"><h3>Kafka</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="https://www.yellowcoder.in/systemdesign" aria-label="Click to see demo System Design"><h3>System Design</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link plans-card" href="#pricing">
+        <h3>Get the full set</h3>
+        <p>700+ questions with explanations.</p>
+        <strong>View plans <span aria-hidden="true">→</span></strong>
+      </a>
+    </div>
+      </div>
+
+</section>
+<!--section id="topics">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Build your backend skills</span><h2>Explore Interview Topics</h2><p>Cover the fundamentals, frameworks, and production concepts that come up in Java developer interviews.</p></div>
+    <div class="categories">
+      <a class="category topic-link" href="/topics/core-java" aria-label="Click to see demo for Core Java"><h3>Core Java</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="/topics/multithreading" aria-label="Click to see demo for Multithreading"><h3>Multithreading</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="/topics/spring-boot" aria-label="Click to see demo for Spring Boot"><h3>Spring Boot</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="/topics/spring-security" aria-label="Click to see demo for Spring Security"><h3>Spring Security</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="/topics/microservices-kafka" aria-label="Click to see demo for Microservices &amp; Kafka"><h3>Microservices &amp; Kafka</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+      <a class="category topic-link" href="/topics/sql-aws-system-design" aria-label="Click to see demo for SQL, AWS &amp; System Design"><h3>SQL, AWS &amp; System Design</h3><span class="eyebrow topic-demo">Click to see demo <span aria-hidden="true">→</span></span></a>
+    </div>
+  </div>
+</section-->
+<section class="benefits">
+  <div class="wrap">
+    <div class="section-head"><h2>Prepare with a Purpose</h2><p>Spend less time searching across sources and more time practising the concepts that matter.</p></div>
+    <div class="benefit-grid">
+      <div class="benefit"><div class="benefit-icon">🎯</div><h3>Interview Focused</h3><p>Questions organised around interview topics.</p></div>
+      <div class="benefit"><div class="benefit-icon">💡</div><h3>Practical Answers</h3><p>Build understanding beyond memorised definitions.</p></div>
+      <div class="benefit"><div class="benefit-icon">📈</div><h3>Keep Improving</h3><p>Revisit concepts and practise consistently.</p></div>
+      <div class="benefit"><div class="benefit-icon">🔄</div><h3>Regular Updates</h3><p>New learning content added over time.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head"><h2>Choose Your Preparation Plan</h2><p>Get more time to learn, revise, and practise for your next interview.</p></div>
+    <div class="pricing-grid pricing-grid-four">
+      <article class="price-card">
+        <h3>3-Month Plan</h3><p class="desc">A focused sprint for your next interview.</p>
+        <div class="price">₹199 <small>/ 3 months</small></div>
+        <ul class="feature-list"><li>Interview-preparation content</li><li>700+ questions and answers</li><li>Scenario-based explanations</li><li>Regular content updates</li></ul>
+        <a class="btn btn-outline" href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20the%203-month%20Java%20Interview%20Preparation%20plan%20for%20%E2%82%B9199.%20Please%20share%20how%20I%20can%20subscribe." target="_blank" rel="noopener">Get 3-Month Access →</a>
+      </article>
+      <article class="price-card">
+        <h3>1-Year Plan</h3><p class="desc">Full-year access for steady preparation.</p>
+        <div class="price">₹399 <small>/ year</small></div>
+        <ul class="feature-list"><li>1 full year of access</li><li>700+ questions and answers</li><li>Scenario-based explanations</li><li>Regular content updates</li></ul>
+        <a class="btn btn-outline" href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20the%201-year%20Java%20Interview%20Preparation%20plan%20for%20%E2%82%B9399.%20Please%20share%20how%20I%20can%20subscribe." target="_blank" rel="noopener">Get 1-Year Access →</a>
+      </article>
+      <article class="price-card">
+        <h3>2-Year Plan</h3><p class="desc">More time to practise and revise.</p>
+        <div class="price">₹599 <small>/ 2 years</small></div>
+        <ul class="feature-list"><li>2 full years of access</li><li>700+ questions and answers</li><li>Scenario-based explanations</li><li>Regular content updates</li></ul>
+        <a class="btn btn-yellow" href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20the%202-year%20Java%20Interview%20Preparation%20plan%20for%20%E2%82%B9599.%20Please%20share%20how%20I%20can%20subscribe." target="_blank" rel="noopener">Get 2-Year Access →</a>
+      </article>
+    </div>
+    <p style="text-align:center;color:#7a8291;font-size:12px;margin-top:18px">Subscription checkout and access are handled through YellowCoder.in.</p>
+  </div>
+</section>
+<section id="testimonials" class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      
+      <h2>What Learners Say</h2>
+      <p>Real experiences from people preparing for Java interviews.</p>
+    </div>
+    <div class="testimonial-grid">
+      <article class="testimonial-card">
+        <blockquote>“I got an offer from HCLTech for the Senior Software Developer role with a 70% hike. Thanks a lot for your materials”</blockquote>
+        <p class="testimonial-name">Offer from HCLTech</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“I have got 2 offers from Infosys and LTImindtree. Your website helped me a lot in my preparation. Thanks for consolidating every topic on a single platform”</blockquote>
+        <p class="testimonial-name">Offers from Infosys and LTIMindtree</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“I recently joined in Deloitte with 100% hike having 2.5 years of experience as a SDE-2. Thanks for the content provided!!”</blockquote>
+        <p class="testimonial-name">Joined Deloitte</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“Your website helped me for my second switch as well. I got around 3-4 offers and will be joining Citi at this month end.”</blockquote>
+        <p class="testimonial-name">Joining Citi</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“I got selected in Capgemini. Your course was really helpful in my first switching journey. Got 110% hike”</blockquote>
+        <p class="testimonial-name">Selected at Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“I received offer from Bosch with 60% hike, this material helped a lot. Thanks”</blockquote>
+        <p class="testimonial-name">Offer from Bosch</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“Your content has been very helpful to me. I cracked Publicis Sapient with the help of your website.”</blockquote>
+        <p class="testimonial-name">Cracked Publicis Sapient</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“I received three offers during my last three months of notice period. Thank you for consolidating all the Java preparation content in one place”</blockquote>
+        <p class="testimonial-name">Three offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“Helped me to clear 5 first round interviews and preparing for second round, and one offer in hand. I haven't worked on few topics but after going through your questions I understood topics clearly and can able to explain scenario based questions”</blockquote>
+        <p class="testimonial-name">Interview candidate</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thank you so much for sharing the material and for your valuable guidance throughout the process. With your guidance, I’m happy to share that I’m currently holding three offers from MNCs.”</blockquote>
+        <p class="testimonial-name">Three offers from MNCs</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thank you so much for your support and for providing the study material. It really helped me during my preparation. I’m happy to share that I have received two offers, one from Virtusa and one from Wipro, with Wipro offering ₹30 LPA and immediate joining.”</blockquote>
+        <p class="testimonial-name">Offers from Virtusa and Wipro</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Offer received. Its just a first offer, yet more to come maybe till my lwd”</blockquote>
+        <p class="testimonial-name">Offer received</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Hi ravi today joined in new company almost 70% hike i got i utilized your website a lot thanks for your contribution... the stuff you added was awesome”</blockquote>
+        <p class="testimonial-name">Joined a new company</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Got offer from wipro. Thanks for your content 👍”</blockquote>
+        <p class="testimonial-name">Offer from Wipro</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got offer from one of top mnc with 100% hike. You provided greate resources for quick revision”</blockquote>
+        <p class="testimonial-name">Offer from an MNC</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Hello sir, After a very long time I finally received offer letter. Got 65% of hike. Thank you so much for your content. It helped me a lot to crack the interviews. Also the questions which are previously asked in companies were also helpful.”</blockquote>
+        <p class="testimonial-name">65% hike</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Hi I got selected in infosys your website help a lot.”</blockquote>
+        <p class="testimonial-name">Selected at Infosys</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Just wanted to let you know your website is awesome covers almost every topic”</blockquote>
+        <p class="testimonial-name">Website feedback</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Hy. I got offer from Cognizant with 100% hike. Its my second offer all together. All thanks to you and the website”</blockquote>
+        <p class="testimonial-name">Offer from Cognizant</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I just want to thank you for giving these wonderful resources to learn. I got two offer from LTM and TCS. Thank you so much 🙏”</blockquote>
+        <p class="testimonial-name">Offers from LTM and TCS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got offer from multiple companies and joining capgimini. All thanks to your website. It helped me a lot. I suggested your website to many friends and some of them taken subscription.”</blockquote>
+        <p class="testimonial-name">Joining Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got a offer with 50% hike lot of questions asked from what you ate given in the material.. I really helpfully thanks a lot...”</blockquote>
+        <p class="testimonial-name">50% hike</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thank you so much I got new offer because of this site 🙏”</blockquote>
+        <p class="testimonial-name">New offer</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thanks, your website yellowcoder is too good for java developer. it helped me to crack many interviews. Got an offer from capgemini”</blockquote>
+        <p class="testimonial-name">Offer from Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Hy, I got offer letter from Capgemini. All thanks to your website 💕”</blockquote>
+        <p class="testimonial-name">Offer from Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“With help of your resources, I was able to crack an offer today. They helped me a lot”</blockquote>
+        <p class="testimonial-name">Offer cracked</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got one offer from Capgemini today. Your material really helped for quick revision and tough base all the topics related to Java Interviews. Keep updated the same and thanks!!”</blockquote>
+        <p class="testimonial-name">Offer from Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Got another offer in product based company with almost 300% hike on my cctc”</blockquote>
+        <p class="testimonial-name">Product-based company offer</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I was involved so much in your study material. After appearing for 50+ interviews, I can surely say that if anyone just refer your material he can definitely get minimum 100% of hike. Keep adding such questions. Thanks for this material”</blockquote>
+        <p class="testimonial-name">50+ interviews</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I received an Offer letter from I&amp;D your material helped me to crack the interviews. Thanks for your support 🙏”</blockquote>
+        <p class="testimonial-name">Offer from I&amp;D</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“With the help of your guide I am able to get the offer. Thank you for your support”</blockquote>
+        <p class="testimonial-name">Offer received</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I received an offer letter of 10LPA, your questionnaires covered almost all questions. Thank you 😊”</blockquote>
+        <p class="testimonial-name">10 LPA offer</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Just wanted to reach out and thank you for combining all topics at one place. That 100 % helped me in faster preparation. I have received multiple 30-35 LPA jobs.”</blockquote>
+        <p class="testimonial-name">Multiple offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“So within 2 months I’m able to crack a few companies interview now I’m holding a couple of offers in my hand before completing notice period 😍”</blockquote>
+        <p class="testimonial-name">Two months of preparation</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Actually im sitting in interview want to brush up. Your website helps a lot in the last minute brushup sessions and also for the preparation for interviews”</blockquote>
+        <p class="testimonial-name">Last-minute revision</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I just wanted to extend my sincere thanks—this material was incredibly helpful and gave me a solid revision. I’m excited to share that I joined a product-based company last week!”</blockquote>
+        <p class="testimonial-name">Joined a product-based company</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I just wanted to sincerely thank you! Your website provided me with excellent technical content that really helped me prepare and crack a job opportunity at TCS.”</blockquote>
+        <p class="testimonial-name">Opportunity at TCS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Hi Ravi finally got the offer 10.5CTC after negotiations”</blockquote>
+        <p class="testimonial-name">Offer after negotiation</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got selected in one MNC with 80 % hike really thanks for your content. I am going to prepare more to get some more companies for my safe side”</blockquote>
+        <p class="testimonial-name">Selected at an MNC</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thanks man. Because of your content, i cracked around 5 interviews from 4 LPA to 17 LPA. I will still go through every content. Waiting for your frontend materials.”</blockquote>
+        <p class="testimonial-name">4 LPA to 17 LPA</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Got an offer thanks to your page and content helped me a lot ❤️ Will utilise the 90 days NP to get more offers.”</blockquote>
+        <p class="testimonial-name">Offer received</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I have received an offer letter from a product based company, thank you so much for the best content on Java, will keep using it for future, thanks again 🤗”</blockquote>
+        <p class="testimonial-name">Product-based company offer</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Today morning got offer letter from mnc. You content really helped to crack interview. I received 130% hike.. Thanks”</blockquote>
+        <p class="testimonial-name">130% hike</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Subscription which helps to boost up my skills in the first month and the second month onwards i have just revised the same which helps to clear most of the interviews and received 3 offer letters as of now. I highly recommend your course to anyone who is looking for jobseekers.”</blockquote>
+        <p class="testimonial-name">Three offer letters</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got placed in coforge. your content helped me in preparing interviews”</blockquote>
+        <p class="testimonial-name">Placed at Coforge</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Ravi thanks to your guidance got an Offer letter with 50% hike”</blockquote>
+        <p class="testimonial-name">50% hike</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Just want to inform you ravi that i have received one more offer letter, your course helped me initially to learn on the topics to be covered for preparation”</blockquote>
+        <p class="testimonial-name">One more offer</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“It is very very helpful, by going all questions in two days I was able to crack client interview and got selected thank you”</blockquote>
+        <p class="testimonial-name">Client interview cleared</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I have been selected in TCS. Thanks for your subscription and notes.”</blockquote>
+        <p class="testimonial-name">Selected in TCS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thank you for your amazing site. It helps a lot.”</blockquote>
+        <p class="testimonial-name">Website feedback</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I switched to another company before 2 months. Thank you, I will take when I was planning for another switch 🤝”</blockquote>
+        <p class="testimonial-name">Switched companies</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got offer Letter. Thanks for your Content. It is very helpful”</blockquote>
+        <p class="testimonial-name">Offer received</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got offer latter. Thanks you so much. The material helped me lots”</blockquote>
+        <p class="testimonial-name">Offer received</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thank you so much for the content. I have 4 offer letter now. Your site helped me alot”</blockquote>
+        <p class="testimonial-name">Four offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I took 3 month subscription package of you for an interview purpose and I got offer from Capgemini”</blockquote>
+        <p class="testimonial-name">Offer from Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thanks for the wonderful material..”</blockquote>
+        <p class="testimonial-name">Learner</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I have received one more offer from Mphasis with an gud package and your content help me really lott for landing to new jobs. Great job and proud of you 👏”</blockquote>
+        <p class="testimonial-name">Offer from Mphasis</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got offer letter last week. Got two offer letter. Your material s very useful in my preparation. Thank you so much”</blockquote>
+        <p class="testimonial-name">Two offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I wanted to extend my sincere thanks for sharing the Java study roadmap. I’m happy to share that I’ve received four job offers as a result with 💯 % hike. Got offers with Xebia corp, Incedo, Cognizant and Nordstrom”</blockquote>
+        <p class="testimonial-name">Four job offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thank you soo much for your material. It is really Very good. Gone through few topics and it really explained well. 🙏”</blockquote>
+        <p class="testimonial-name">Material feedback</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I followed your channel for 3 months, and it helped me clear 2 interviews with offers and reach the final round in 3 more companies — all in my first attempt.”</blockquote>
+        <p class="testimonial-name">Two offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Today I got offer in Deloitte. Your website helped me a lot to crack the interview. Tqsm 🙌”</blockquote>
+        <p class="testimonial-name">Offer from Deloitte</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I’m excited to share that I’ve received an offer from a reputed organization in Hyderabad. Thanks a lot Ravi for sharing valuable interview questions”</blockquote>
+        <p class="testimonial-name">Offer in Hyderabad</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“2nd offer latter I got from nagarro”</blockquote>
+        <p class="testimonial-name">Offer from Nagarro</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thanks to your notes, I have received 4 offers, and I have received a 166% hike.”</blockquote>
+        <p class="testimonial-name">Four offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I have received 2 offer letters. You’re content had helped me and made me to understand the topics easily as it is explained clearly with examples.”</blockquote>
+        <p class="testimonial-name">Two offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Hi i have received an offer letter after learning many things from your online platform. Thanks”</blockquote>
+        <p class="testimonial-name">Offer received</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I took the subscription of yellowcoder and been following it from past three months. Today only I received the offer letter from Nielsen, location Bangalore. Your content helped me a lot”</blockquote>
+        <p class="testimonial-name">Offer from Nielsen</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got my first offer letter”</blockquote>
+        <p class="testimonial-name">First offer</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Last November I prepared in yellow coder itself. I got 4 offers”</blockquote>
+        <p class="testimonial-name">Four offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got an offer from tcs Java interview preparation helped me a lot in preparing for the interview process”</blockquote>
+        <p class="testimonial-name">Offer from TCS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Received 1 more offer Capgemini. With the help of your topics i can able to crack without any preparation....”</blockquote>
+        <p class="testimonial-name">Offer from Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Thanks for your resources which helped me to secure a job offer in TCS with 💯 % hike.”</blockquote>
+        <p class="testimonial-name">Offer from TCS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Your content help me to crack 21 offers in last 20 days.”</blockquote>
+        <p class="testimonial-name">Multiple offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I want to thank you for providing very useful content in your subscription. With help of that I got two offers in these months.”</blockquote>
+        <p class="testimonial-name">Two offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Sir I got placed in global logic gurgaon as an Associate software engineer”</blockquote>
+        <p class="testimonial-name">Placed at GlobalLogic</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I have got offer from Capgemini 2 days ago. It is simply possible because of your note and material.”</blockquote>
+        <p class="testimonial-name">Offer from Capgemini</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“In these two months, I got 6 offers. Again I’m thanking you for your subscriptions and java content which you posted every week. 🙏”</blockquote>
+        <p class="testimonial-name">Six offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got offer letter from tcs. Thank you for your support and resources helped me crack interview”</blockquote>
+        <p class="testimonial-name">Offer from TCS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“Got selected in TCS. Thank you bro”</blockquote>
+        <p class="testimonial-name">Selected in TCS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I have taken your premium subscription and learned, recalled a lot of things. I have cleared technical rounds with one of the product based companies.”</blockquote>
+        <p class="testimonial-name">Technical rounds cleared</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“After enrolling in your course, I started preparing for interviews and ended up getting a few offers.”</blockquote>
+        <p class="testimonial-name">A few offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I have 3 years of experience in Java support. Over the past 2 months, I’ve been actively giving interviews and I’m happy to share that I received 2 offers!”</blockquote>
+        <p class="testimonial-name">Two offers</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got an offer letter from airindia, thank you help”</blockquote>
+        <p class="testimonial-name">Offer from Air India</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I’ve landed a project, and your website played a big role in helping me prepare for it. The content was super helpful and definitely worth the subscription—thanks a lot!”</blockquote>
+        <p class="testimonial-name">Landed a project</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I grabbed an offer from wipro with the help of the site’s learning material”</blockquote>
+        <p class="testimonial-name">Offer from Wipro</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I got my offer form cognizant Ravi also cracked other two, you really made a difference. Thank you so much for your content 😇”</blockquote>
+        <p class="testimonial-name">Offer from Cognizant</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+      <article class="testimonial-card extra">
+        <blockquote>“I cracked CTS with your website. Thanks for your support 🙏”</blockquote>
+        <p class="testimonial-name">Cracked CTS</p>
+        <span class="testimonial-role">Learner message</span>
+      </article>
+    </div>
+    <div class="more-wrap"><button type="button" class="btn btn-outline" id="more-quotes" aria-expanded="false" hidden></button></div>
+    <p class="testimonial-disclaimer">Newer quotes are excerpts from messages learners sent us. Individual results vary.</p>
+  </div>
+</section>
+<section id="faqs" style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Questions, answered</span><h2>Frequently Asked Questions</h2><p>Everything you need to know before you begin.</p></div>
+    <div class="faqs">
+      <div class="faq open"><button type="button" aria-expanded="true">What topics are covered? <span>−</span></button><div class="faq-answer">The platform focuses on Java and backend interview preparation, including Core Java, collections, multithreading, Spring Boot, Spring Security, microservices, Kafka, databases, AWS, and system design.</div></div>
+      <div class="faq"><button type="button" aria-expanded="false">Are the answers scenario-based? <span>+</span></button><div class="faq-answer">Yes. The goal is to help you understand concepts and prepare for practical, follow-up, and real-project interview questions—not only definitions.</div></div>
+      <div class="faq"><button type="button" aria-expanded="false">How much does it cost? <span>+</span></button><div class="faq-answer">The available plans are ₹199 for 3 months, ₹399 for 1 year, and ₹599 for 2 years. Visit YellowCoder.in to complete your subscription.</div></div>
+      <div class="faq"><button type="button" aria-expanded="false">Is the content updated? <span>+</span></button><div class="faq-answer">New questions and answers are added regularly, helping you keep revising and expanding your interview knowledge.</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:48px">
+  <div class="wrap final-cta"><h2>Your Next Java Interview Deserves Better Prep.</h2><p>Build confidence one question at a time with focused Java interview preparation from YellowCoder.</p><a class="btn" href="https://wa.me/919686945757?text=Hi%20YellowCoder%21%20I%27m%20interested%20in%20getting%20access%20to%20the%20Java%20Interview%20Preparation%20website." target="_blank" rel="noopener">Start Preparing Today <span>→</span></a></div>
+</section>
 </main>
-<footer><div class="wrap"><div><strong>Practise on your phone too</strong><a class="btn" href="https://play.google.com/store/apps/details?id=com.yellowcoder.javaprep">Get the Android app</a></div>
-<nav aria-label="Yellowcoder links"><a href="https://www.yellowcoder.in">Website</a><a href="https://www.youtube.com/@backend.interview.preparation">YouTube</a></nav></div></footer>
+<footer><div class="wrap footer-row"><div><div class="footer-brand">YellowCoder</div><div>Learn. Practise. Get Hired.</div></div><div>© <span id="year"></span> YellowCoder.in · Java Interview Preparation</div><div><a href="#home">Back to top ↑</a></div><div class="made-in" style="flex-basis:100%;text-align:center;font-size:13px;font-weight:700">Made in Bengaluru for all developers across the world <span role="img" aria-label="love">❤️</span></div></div></footer>
 <script>
-// Neither of these is secret. The lookup answers only when Google confirms who is asking.
+document.querySelectorAll('.faq button').forEach(function(button){button.addEventListener('click',function(){var item=button.closest('.faq');var open=item.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.querySelector('span:last-child').textContent=open?'−':'+';});});
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// iOS app: show the launch date when the floating button is clicked.
+(function(){var b=document.querySelector('.ios-float'),m=document.querySelector('.ios-msg'),t;if(!b)return;b.addEventListener('click',function(){clearTimeout(t);m.textContent='Getting live on 14 Feb';t=setTimeout(function(){m.textContent='';},3000);});})();
+
+// Testimonials: show the first 12, reveal the rest on request.
+(function(){var g=document.querySelector('.testimonial-grid'),b=document.getElementById('more-quotes');if(!g||!b)return;var total=g.querySelectorAll('.testimonial-card').length;function set(open){g.classList.toggle('collapsed',!open);b.setAttribute('aria-expanded',String(open));b.textContent=open?'Show fewer':'Show all '+total+' messages';}b.hidden=false;set(false);b.addEventListener('click',function(){var open=g.classList.contains('collapsed');set(open);if(!open)document.getElementById('testimonials').scrollIntoView();});})();
+
+var floatingSocials=document.querySelector('.floating-socials');
+if(floatingSocials && floatingSocials.parentElement!==document.body){document.body.appendChild(floatingSocials);}
+</script>
+<script>
+// Google sign-in. Neither value is secret: the lookup answers only when Google confirms who is asking.
 var LOOKUP='https://script.google.com/macros/s/AKfycbxU4yorLTmt_YWuMigot2L9sUkjXWx0pVfIJCThD95XiyULOlFnWROMkYlxlWc9FFTl/exec';
 var CLIENT_ID='859785558178-dnmhfdtm08e0b7etk2313cnhfcdkmrlg.apps.googleusercontent.com';
 // Button shown on a product's card while it is active
 var OPEN={BE:{text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
-var SITE='https://www.yellowcoder.in',HOME={};
 function $(id){return document.getElementById(id)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function link(text,url,cls){var a=el('a','btn'+(cls||''),text);a.href=url;return a}
+function link(text,url,cls){var a=el('a','btn '+cls,text);a.href=url;return a}
 function day(iso){var p=iso.split('-');return Number(p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+p[0]}
-function view(signedIn,title,lead){document.body.className=signedIn?'in':'';$('door').hidden=$('sample').hidden=signedIn;$('account').hidden=$('mine').hidden=!signedIn;$('title').textContent=title;$('lead').textContent=lead}
-function home(){view(false,HOME.title,HOME.lead);$('mine').textContent='';window.scrollTo(0,0)}
-function note(lines,button){var n=el('div','note');lines.forEach(function(l){n.appendChild(el('p','',l))});if(button)n.appendChild(button);$('mine').appendChild(n)}
+function member(on){$('signin').hidden=$('signin-top').hidden=$('hint').hidden=on;$('mine').hidden=$('mine-link').hidden=!on}
+function say(title,lead,email){member(true);$('yc-title').textContent=title;$('yc-lead').textContent=lead;$('yc-email').textContent=email||'';$('yc-box').textContent=''}
+function note(lines,button){var n=el('div','yc-note');lines.forEach(function(l){n.appendChild(el('p','',l))});if(button)n.appendChild(button);$('yc-box').appendChild(n)}
 function card(s){
-var c=el('div','card'),n=el('div','name');n.appendChild(el('h3','',s.name));n.appendChild(el('span','state','Active'));c.appendChild(n);
-c.appendChild(el('p','left',s.noEndDate?'No end date':s.daysLeft===0?'Ends today':s.daysLeft+(s.daysLeft===1?' day':' days')+' left'));
-var m=[];if(s.end)m.push('Valid till '+day(s.end));if(s.months)m.push(s.months+(s.months===1?' month':' months')+' plan');if(s.paid)m.push('₹'+s.paid+' paid'+(s.paidWith.length?' with '+s.paidWith.join(', '):''));
-c.appendChild(el('p','meta',m.join(' · ')));
-var go=OPEN[s.code];if(go){var b=link(go.text,go.url);b.target='_blank';b.rel='noopener';c.appendChild(b)}
-if(!s.noEndDate&&s.daysLeft<=30)c.appendChild(link('Renew',SITE,' alt'));return c}
+var c=el('div','yc-card'),n=el('div','yc-name');n.appendChild(el('h2','',s.name));n.appendChild(el('span','yc-state','Active'));c.appendChild(n);
+c.appendChild(el('p','yc-left',s.noEndDate?'No end date':s.daysLeft===0?'Ends today':s.daysLeft+(s.daysLeft===1?' day':' days')+' left'));
+var m=[];if(s.end)m.push('Valid till '+day(s.end));if(s.months)m.push(s.months+'-month plan');if(s.paid)m.push('₹'+s.paid+' paid'+(s.paidWith.length?' with '+s.paidWith.join(', '):''));
+c.appendChild(el('p','yc-meta',m.join(' · ')));
+var go=OPEN[s.code];if(go){var b=link(go.text,go.url,'btn-yellow');b.target='_blank';b.rel='noopener';c.appendChild(b)}
+if(!s.noEndDate&&s.daysLeft<=30)c.appendChild(link('Renew','#pricing','btn-outline'));return c}
 function show(r){
-var box=$('mine');box.textContent='';
-if(!r.ok){view(true,'Something went wrong','We could not load your subscriptions.');$('email').textContent='';return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
-$('email').textContent=r.email;
+if(!r.ok){say('Something went wrong','We could not load your subscriptions.');return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
 var on=r.subscriptions.filter(function(s){return s.active}),off=r.subscriptions.filter(function(s){return !s.active&&s.end});
-if(on.length){view(true,'Welcome back','Pick up where you left off.');box.appendChild(el('h2','t',on.length===1?'Your active subscription':'Your active subscriptions'));
-var g=el('div','grid');on.forEach(function(s){g.appendChild(card(s))});return box.appendChild(g)}
-if(off.length){view(true,'Welcome back','You have no active subscription right now.');return note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}),link('Renew on yellowcoder.in',SITE))}
-view(true,'Welcome to Yellowcoder','We could not find a subscription for this account.');note(['If you paid using a different email, choose Switch account and use that one.'],link('See Yellowcoder plans',SITE))}
+if(on.length){say('Welcome back',on.length===1?'Your active subscription':'Your active subscriptions',r.email);var g=el('div','yc-grid');on.forEach(function(s){g.appendChild(card(s))});return $('yc-box').appendChild(g)}
+if(off.length){say('Welcome back','You have no active subscription right now.',r.email);return note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}),link('Renew','#pricing','btn-yellow'))}
+say('Welcome to YellowCoder','We could not find a subscription for this account.',r.email);note(['If you paid using a different email, choose Switch account and use that one.'],link('See plans','#pricing','btn-yellow'))}
 function start(){
-google.accounts.id.initialize({client_id:CLIENT_ID,callback:signedIn,auto_select:false,ux_mode:'popup'});
-google.accounts.id.renderButton($('signin'),{theme:'filled_black',size:'large',text:'signin_with',width:280})}
+var small=window.matchMedia('(max-width:650px)').matches,g=google.accounts.id;
+g.initialize({client_id:CLIENT_ID,callback:signedIn,auto_select:false,ux_mode:'popup'});
+g.renderButton($('signin'),{theme:'outline',size:'large',text:'signin_with',width:small?Math.min(400,$('signin').clientWidth):260});
+g.renderButton($('signin-top'),small?{type:'icon',theme:'outline',size:'large'}:{theme:'outline',size:'large',text:'signin'})}
 function signedIn(r){
-view(true,'Welcome back','Loading your subscriptions…');$('mine').textContent='';$('email').textContent='';
+say('Welcome back','Loading your subscriptions…');window.scrollTo(0,0);
 fetch(LOOKUP,{method:'POST',body:r.credential,credentials:'omit'}).then(function(x){return x.json()}).then(show).catch(function(){show({ok:false})})}
-HOME.title=$('title').textContent;HOME.lead=$('lead').textContent;
-$('switch').onclick=function(){google.accounts.id.disableAutoSelect();home()};
+$('yc-switch').onclick=function(){google.accounts.id.disableAutoSelect();member(false);window.scrollTo(0,0)};
 setTimeout(function(){if(!window.google||!google.accounts)$('signin').textContent='Google sign-in did not load. Check your connection, turn off any ad blocker for this page, and reload.'},8000);
-</script></body></html>
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
+
+
+
+</body>
+</html>
