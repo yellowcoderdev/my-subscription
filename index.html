@@ -156,6 +156,9 @@ section.hero{padding-top:0}.hero .hero-grid{padding-top:28px}
 .yc-ticks{list-style:none;margin:0 0 16px;padding:0;font-size:16px;color:#3d4660}.yc-ticks li{display:flex;align-items:center;gap:11px;padding:4px 0}.yc-ticks svg{flex:none;width:19px;height:19px}
 .yc-pic{position:absolute;right:-12px;top:6px;width:96px;height:auto}.yc-soon .yc-move{background:#fff;color:#1d1a5e;border:2px solid #1d1a5e}.yc-soon .yc-move span{margin-left:auto}
 @media(max-width:560px){.yc-pic{right:-8px;top:26px;width:58px}}
+.yc-load{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:18px;font-weight:700;color:var(--navy)}.yc-spin{flex:none;width:34px;height:34px;border:5px solid #ffe58a;border-top-color:var(--navy);border-radius:50%;animation:yc-spin .8s linear infinite}
+.yc-wait{pointer-events:none}.yc-wait i{display:block;border-radius:10px;background:#e9edf5;animation:yc-pulse 1.3s ease-in-out infinite alternate}.yc-wait .yc-panel{background:#dfe5f1;animation:yc-pulse 1.3s ease-in-out infinite alternate;min-height:150px}
+@keyframes yc-spin{to{transform:rotate(360deg)}}@keyframes yc-pulse{to{opacity:.5}}@media(prefers-reduced-motion:reduce){.yc-spin{animation-duration:2.5s}.yc-wait i,.yc-wait .yc-panel{animation:none}}
 @media(max-width:560px){.yc-grid>.yc-live{flex-direction:column;gap:12px;padding:12px}.yc-panel{flex:none;max-width:none;padding:18px 14px 50px}.yc-info{padding:4px 8px 8px}}
 #pricing+#pay h2{text-align:center}
 #pay{padding:56px 0;scroll-margin-top:78px}.ycp h2{margin:0 0 24px;font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-1.2px;color:var(--navy)}
@@ -1044,8 +1047,15 @@ var small=window.matchMedia('(max-width:650px)').matches,g=google.accounts.id;
 g.initialize({client_id:CLIENT_ID,callback:signedIn,auto_select:false,ux_mode:'popup'});
 g.renderButton($('signin'),{theme:'outline',size:'large',text:'signin_with',width:small?Math.min(400,$('signin').clientWidth):260});
 g.renderButton($('signin-top'),small?{type:'icon',theme:'outline',size:'large'}:{theme:'outline',size:'large',text:'signin'})}
+// Shown while the subscriptions are being fetched. show() clears it.
+function loading(){
+var p=el('p','yc-load'),t=el('span','','Loading your subscriptions…'),g=el('div','yc-grid');p.appendChild(el('span','yc-spin'));p.appendChild(t);g.setAttribute('aria-hidden','true');
+for(var k=0;k<2;k++){var c=el('div','yc-card yc-live yc-wait'),i=el('div','yc-info');c.appendChild(el('div','yc-panel'));
+[[110,34],[210,44],[180,20],[0,52]].forEach(function(z){var b=el('i');b.style.cssText='width:'+(z[0]?z[0]+'px':'100%')+';height:'+z[1]+'px;margin:7px 0';i.appendChild(b)});c.appendChild(i);g.appendChild(c)}
+$('yc-box').appendChild(p);$('yc-box').appendChild(g);
+setTimeout(function(){t.textContent='Still loading. This can take a few more seconds…'},7000)}
 function signedIn(r){
-say('Welcome back','Loading your subscriptions…');window.scrollTo(0,0);
+say('Welcome back','Just a moment');loading();window.scrollTo(0,0);
 fetch(LOOKUP,{method:'POST',body:r.credential,credentials:'omit'}).then(function(x){return x.json()}).then(show).catch(function(){show({ok:false})})}
 $('yc-switch').onclick=function(){google.accounts.id.disableAutoSelect();member(false);window.scrollTo(0,0)};
 setTimeout(function(){if(!window.google||!google.accounts)$('signin').textContent='Google sign-in did not load. Check your connection, turn off any ad blocker for this page, and reload.'},8000);
