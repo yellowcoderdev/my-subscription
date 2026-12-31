@@ -109,10 +109,10 @@ footer{padding-bottom:40px}
 .yc-mine h1{margin:0 0 6px;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-1.6px;font-weight:950;color:var(--navy)}
 .yc-lead{margin:0;font-size:18px;color:#4b5568}.yc-who{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:4px 0 20px;font-size:14px;color:#4b5568;overflow-wrap:anywhere}
 .yc-who button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:850;color:var(--navy);text-decoration:underline;cursor:pointer}
-.yc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.yc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
 .yc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px}
 .yc-name{display:flex;justify-content:space-between;align-items:center;gap:12px}.yc-name h2{margin:0;font-size:25px;letter-spacing:-.6px;color:var(--navy)}
-.yc-state{background:#e2f8eb;color:#067b43;font-size:13px;font-weight:850;padding:5px 12px;border-radius:30px}
+.yc-state{white-space:nowrap;background:#e2f8eb;color:#067b43;font-size:13px;font-weight:850;padding:5px 12px;border-radius:30px}
 .yc-left{margin:14px 0 0;font-size:20px;font-weight:850;color:var(--navy)}.yc-meta{margin:2px 0 20px;font-size:14px;color:var(--muted)}
 .yc-card .btn{margin-top:auto}.yc-card .btn+.btn{margin-top:10px}
 .yc-note{background:#fff;border:1px solid var(--line);border-radius:23px;padding:26px;max-width:560px}.yc-note p{margin:0}.yc-note p+p{margin-top:8px}
@@ -834,7 +834,7 @@ $('yc-box').appendChild(inactive(g))}
 function show(r){
 if(!r.ok){say('Something went wrong','We could not load your subscriptions.');return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
 var on=r.subscriptions.filter(function(s){return s.active}),off=r.subscriptions.filter(function(s){return !s.active&&s.end});
-if(on.length){say('Welcome back',on.length===1?'Your active subscription':'Your active subscriptions',r.email);var g=el('div','yc-grid');on.forEach(function(s){g.appendChild(card(s))});$('yc-box').appendChild(g);$('yc-box').appendChild(el('h2','yc-shop','More products'));return $('yc-box').appendChild(inactive(el('div','yc-grid')))}
+if(on.length){say('Welcome back',on.length===1?'Your active subscription':'Your active subscriptions',r.email);var g=el('div','yc-grid');on.forEach(function(s){g.appendChild(card(s))});return $('yc-box').appendChild(inactive(g))}
 if(off.length){say('Welcome back','You have no active subscription right now.',r.email);note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}));return shop()}
 say('Welcome to YellowCoder','We could not find a subscription for this account.',r.email);note(['If you paid using a different email, choose Switch account and use that one.']);shop()}
 function start(){
