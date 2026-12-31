@@ -16,6 +16,7 @@ dl{margin:0;padding:6px 20px}dl div{display:flex;justify-content:space-between;g
 dt{color:#4a5570}dd{margin:0;font-weight:bold;text-align:right}
 .note{padding:20px}.note p{margin:0 0 10px}.note p:last-child{margin:0}
 .btn{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:10px;font-weight:bold;text-decoration:none;background:#ffd21f;color:#14213d}
+.go{margin:4px 20px 20px}
 .link{display:block;text-align:center;margin-top:16px;color:#0b3fa8}
 #signin{margin:16px 0 0;min-height:44px}button.link{background:none;border:0;padding:0;margin:16px auto 0;font:inherit;text-decoration:underline;cursor:pointer}[hidden]{display:none!important}
 </style></head><body><main>
@@ -25,6 +26,8 @@ dt{color:#4a5570}dd{margin:0;font-weight:bold;text-align:right}
 // Neither of these is secret. The lookup answers only when Google confirms who is asking.
 var LOOKUP='https://script.google.com/macros/s/AKfycbxU4yorLTmt_YWuMigot2L9sUkjXWx0pVfIJCThD95XiyULOlFnWROMkYlxlWc9FFTl/exec';
 var CLIENT_ID='859785558178-dnmhfdtm08e0b7etk2313cnhfcdkmrlg.apps.googleusercontent.com';
+// Button shown on a product's card while it is active
+var OPEN={BE:{text:'Move to backend',url:'https://sites.google.com/view/javapreparationpro'}};
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function day(iso){var p=iso.split('-');return Number(p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+p[0]}
 function days(n){return n+(n===1?' day':' days')}
@@ -47,7 +50,9 @@ if(s.active&&s.end)t.appendChild(el('p','sub','Valid till '+day(s.end)));
 c.appendChild(t);var d=el('dl');
 [['Started',s.start&&day(s.start)],['Plan',s.months&&s.months+(s.months===1?' month':' months')],['Amount paid',s.paid!=null&&'₹'+s.paid+(s.paidWith.length?' (with '+s.paidWith.join(', ')+')':'')]].forEach(function(p){
 if(!p[1])return;var w=el('div');w.appendChild(el('dt','',p[0]));w.appendChild(el('dd','',p[1]));d.appendChild(w)});
-if(d.children.length)c.appendChild(d);return c}
+if(d.children.length)c.appendChild(d);
+var go=s.active&&OPEN[s.code];if(go){var b=el('a','btn go',go.text);b.href=go.url;b.target='_blank';b.rel='noopener';c.appendChild(b)}
+return c}
 function fail(){show({ok:false})}
 function ready(on){document.getElementById('signin').hidden=!on;document.getElementById('switch').hidden=on}
 function start(){
