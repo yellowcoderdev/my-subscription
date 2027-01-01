@@ -211,6 +211,9 @@ section.hero{padding-top:0}.hero .hero-grid{padding-top:28px}
 </style>
 <style>
 /* Compact product tiles */
+.yc-ended{margin:0 0 14px;padding:16px 22px;border:1px solid #f3c9bb;border-radius:20px;background:#fff6f2}.yc-ended p{margin:0;font-size:18px;font-weight:750;line-height:1.35;color:var(--navy)}
+.yc-ended dl{display:flex;flex-wrap:wrap;gap:12px 52px;margin:12px 0 0}.yc-ended dt{font-size:14px;color:#55607a}.yc-ended dd{margin:1px 0 0;font-size:17px;font-weight:700;color:var(--navy)}
+@media(max-width:560px){.yc-ended{padding:14px 16px}.yc-ended p{font-size:17px}.yc-ended dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}}
 .yc-grid>.yc-live{padding:10px 18px 10px 10px;gap:18px;border-radius:22px}
 .yc-panel{padding:12px 12px 36px;border-radius:15px}.yc-panel>.yc-wavebg{height:34px}.yc-code{width:46px;height:32px}.yc-panel h2{margin:6px 0 2px;font-size:22px}.yc-panel p{font-size:13px;line-height:1.3}
 .yc-info{padding:2px 0}.yc-info .yc-state{margin-bottom:7px;padding:4px 13px 4px 7px;font-size:14px;gap:7px}
@@ -1043,6 +1046,12 @@ b.appendChild(el('span','','Get Access'));b.appendChild(art('next'));i.appendChi
 document.querySelectorAll('[data-pay]').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('[data-pay]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
 document.querySelectorAll('[data-pane]').forEach(function(x){x.hidden=x.dataset.pane!==b.dataset.pay})}});
+// The last plan of someone whose access has ended. Details missing from the sheet are left out.
+function ended(s){
+var c=el('div','yc-ended'),d=el('dl');c.appendChild(el('p','','Your '+s.name+' access ended on '+day(s.end)+'.'));
+[['Bought on',s.start&&day(s.start)],['Plan',s.months&&s.months+(s.months===1?' month':' months')],['Amount paid',s.paid&&'₹'+s.paid+(s.paidWith.length?' with '+s.paidWith.join(', '):'')]].forEach(function(x){
+if(!x[1])return;var b=el('div');b.appendChild(el('dt','',x[0]));b.appendChild(el('dd','',x[1]));d.appendChild(b)});
+if(d.firstChild)c.appendChild(d);$('yc-box').appendChild(c)}
 function shop(){
 $('yc-box').appendChild(el('h2','yc-shop','Our products'));var g=el('div','yc-grid');
 Object.keys(OPEN).forEach(function(k){
@@ -1058,7 +1067,7 @@ function show(r){
 if(!r.ok){say('Something went wrong','We could not load your subscriptions.');return note([r.error==='signin'?'Your sign-in has expired. Choose Switch account and sign in again.':'Please try again in a few minutes.'])}
 var on=r.subscriptions.filter(function(s){return s.active}),off=r.subscriptions.filter(function(s){return !s.active&&s.end});
 if(on.length){say('Welcome back',on.length===1?'Your active subscription':'Your active subscriptions',r.email);var g=el('div','yc-grid');on.forEach(function(s){g.appendChild(card(s,r.email))});return $('yc-box').appendChild(inactive(g))}
-if(off.length){say('Welcome back','You have no active subscription right now.',r.email);note(off.map(function(s){return 'Your '+s.name+' access ended on '+day(s.end)+'.'}));return shop()}
+if(off.length){say('Welcome back','You have no active subscription right now.',r.email);off.forEach(ended);return shop()}
 say('Welcome to YellowCoder','We could not find a subscription for this account.',r.email);shop()}
 function start(){
 var small=window.matchMedia('(max-width:650px)').matches,g=google.accounts.id;
